@@ -1,140 +1,1840 @@
-
-root=Path("/mnt/data/tecdigicom-website")
-(root/"index.html").write_text(r'''<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Discover Tecdigicom LLC's African art, sea cucumber and product offerings. Contact our team for product details and business inquiries.">
-  <meta name="theme-color" content="#173c31">
-  <title>Tecdigicom LLC | African Art & Natural Products</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tecdigicom LLC | Authentic African Arts, Sea Cucumbers &amp; Pharmaceutical Trade</title>
+  <meta name="description" content="Tecdigicom LLC is an international trading business connecting authentic African craftsmanship, natural marine products including sea cucumbers, and pharmaceutical offerings with global partners." />
+  <meta name="keywords" content="Tecdigicom LLC, African Arts, Wooden Sculptures, Traditional Masks, Sea Cucumbers, Marine Products, Pharmaceutical Products, International Trade" />
+  <meta name="author" content="Tecdigicom LLC" />
+
+  <!-- Google Fonts: Cormorant Garamond (Luxury Editorial Serif) & Plus Jakarta Sans (Clean Modern Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons for Crisp Vector UI -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: {
+              50: '#FDFBF7',
+              100: '#F9F6F0',
+              200: '#F2ECE1',
+              300: '#E5DCCB',
+            },
+            forest: {
+              700: '#234D3A',
+              800: '#1B3B2B',
+              900: '#132A1F',
+              950: '#0C1C14',
+            },
+            gold: {
+              400: '#D4B475',
+              500: '#C5A059',
+              600: '#A8843E',
+              700: '#8A6B2F',
+            },
+            slateink: {
+              700: '#3D4440',
+              800: '#262C28',
+              900: '#181C1A',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          boxShadow: {
+            'luxury': '0 20px 50px -12px rgba(27, 59, 43, 0.08)',
+            'luxury-hover': '0 25px 60px -12px rgba(27, 59, 43, 0.16)',
+            'gold-glow': '0 10px 30px -5px rgba(197, 160, 89, 0.35)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Editorial & Animation Styles */
+    body {
+      background-color: #FDFBF7;
+      color: #262C28;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Subtle Hero Floating Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes floatDelayed {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    .animate-float-delayed {
+      animation: floatDelayed 7.5s ease-in-out 1.5s infinite;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle Decorative Pattern */
+    .bg-heritage-pattern {
+      background-image: radial-gradient(#C5A059 0.75px, transparent 0.75px), radial-gradient(#1B3B2B 0.5px, #FDFBF7 0.5px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F9F6F0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C5A059;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #1B3B2B;
+    }
+  </style>
 </head>
-<body>
-<header class="site-header" id="top">
-  <a class="brand" href="#top"><span class="brand-mark">T</span><span>TECDIGICOM<small>LLC · GLOBAL PRODUCTS</small></span></a>
-  <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-  <nav class="nav">
-    <a href="#about">About</a><a href="#collections">Collections</a><a href="#sea-cucumber">Sea Cucumbers</a><a href="#why-us">Why Us</a><a href="#contact" class="nav-cta">Request a Quote <span>↗</span></a>
-  </nav>
-</header>
-<main>
-<section class="hero">
-  <div class="hero-copy reveal">
-    <p class="eyebrow"><span></span> CULTURE · NATURE · COMMERCE</p>
-    <h1>Distinctive finds.<br><em>Meaningful connections.</em></h1>
-    <p class="hero-text">Explore African art and natural marine products with Tecdigicom LLC. We bring distinctive products and thoughtful service to every business conversation.</p>
-    <div class="hero-actions"><a class="btn btn-gold" href="#collections">Explore collections <span>↗</span></a><a class="text-link" href="#contact">Talk to our team <span>→</span></a></div>
-    <div class="hero-note"><span class="note-line"></span><span>PRODUCTS WITH A STORY. SERVICE WITH PURPOSE.</span></div>
+<body class="antialiased selection:bg-forest-800 selection:text-ivory-50">
+
+  <!-- =====================================================================
+       1. HEADER & STICKY NAVIGATION
+       ===================================================================== -->
+  <header id="navbar" class="sticky top-0 z-50 w-full transition-all duration-300 bg-ivory-50/90 backdrop-blur-md border-b border-ivory-300/70">
+    <!-- Top Subtle Trade Bar -->
+    <div class="bg-forest-900 text-ivory-100 text-xs py-2 px-4 sm:px-6 lg:px-8 border-b border-forest-800">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center space-x-4">
+          <span class="inline-flex items-center gap-1.5 text-ivory-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold-500"></span>
+            Global Trade &amp; Sourcing Partner
+          </span>
+          <span class="hidden md:inline text-ivory-300/50">|</span>
+          <span class="hidden md:inline text-ivory-200/90">African Arts &bull; Natural Marine Products &bull; Pharmaceuticals</span>
+        </div>
+        <div class="flex items-center space-x-5">
+          <a href="https://wa.me/18594605026" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-gold-400 hover:text-gold-300 transition-colors font-medium">
+            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+            <span>WhatsApp: +1 (859) 460-5026</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navigation Container -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo & Identity -->
+        <a href="#home" class="flex items-center gap-3.5 group focus:outline-none">
+          <!-- Custom Luxury Emblem SVG -->
+          <div class="w-11 h-11 rounded-xl bg-forest-800 flex items-center justify-center border border-gold-500/40 shadow-sm group-hover:bg-forest-900 transition-colors">
+            <svg class="w-6 h-6 text-gold-400" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/>
+              <path d="M9 11H23M16 11V23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M11.5 16C11.5 18.4853 13.5147 20.5 16 20.5C18.4853 20.5 20.5 18.4853 20.5 16" stroke="#FDFBF7" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-editorial text-2xl sm:text-[26px] font-bold tracking-tight text-forest-900 leading-none">
+              TECDIGICOM <span class="text-gold-600 font-semibold text-lg tracking-widest">LLC</span>
+            </span>
+            <span class="text-[10px] uppercase tracking-[0.22em] text-slateink-700 mt-1 font-medium">
+              International Trade &amp; Supply
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center space-x-8" aria-label="Primary Navigation">
+          <a href="#home" class="nav-link text-sm font-medium text-slateink-800 hover:text-forest-800 transition-colors py-2">Home</a>
+          <a href="#about" class="nav-link text-sm font-medium text-slateink-800 hover:text-forest-800 transition-colors py-2">About Us</a>
+          <a href="#products" class="nav-link text-sm font-medium text-slateink-800 hover:text-forest-800 transition-colors py-2">Products</a>
+          <a href="#why-us" class="nav-link text-sm font-medium text-slateink-800 hover:text-forest-800 transition-colors py-2">Why Choose Us</a>
+          <a href="#gallery" class="nav-link text-sm font-medium text-slateink-800 hover:text-forest-800 transition-colors py-2">Gallery</a>
+          <a href="#contact" class="nav-link text-sm font-medium text-slateink-800 hover:text-forest-800 transition-colors py-2">Contact</a>
+        </nav>
+
+        <!-- Desktop CTA Button -->
+        <div class="hidden lg:flex items-center gap-3">
+          <button onclick="selectCategoryAndScroll('General Trade Inquiry')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-forest-800 text-ivory-50 text-sm font-medium hover:bg-forest-900 transition-all shadow-sm hover:shadow-luxury border border-forest-700 cursor-pointer">
+            <span>Request a Quote</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-gold-400"></i>
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="flex lg:hidden">
+          <button id="mobile-menu-btn" type="button" class="p-2.5 rounded-xl text-forest-900 hover:bg-ivory-200 focus:outline-none transition-colors" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle Menu">
+            <i data-lucide="menu" id="menu-icon-open" class="w-6 h-6"></i>
+            <i data-lucide="x" id="menu-icon-close" class="w-6 h-6 hidden"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-ivory-50 border-b border-ivory-300 shadow-xl">
+      <div class="px-4 pt-3 pb-6 space-y-1.5">
+        <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-forest-900 hover:bg-ivory-200">Home</a>
+        <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-forest-900 hover:bg-ivory-200">About Us</a>
+        <a href="#products" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-forest-900 hover:bg-ivory-200">Our Products</a>
+        <a href="#why-us" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-forest-900 hover:bg-ivory-200">Why Choose Us</a>
+        <a href="#gallery" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-forest-900 hover:bg-ivory-200">Product Gallery</a>
+        <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-forest-900 hover:bg-ivory-200">Contact</a>
+        <div class="pt-3 px-2 flex flex-col sm:flex-row gap-3">
+          <button onclick="selectCategoryAndScroll('General Trade Inquiry'); closeMobileMenu();" class="w-full py-3 px-5 rounded-full bg-forest-800 text-ivory-50 text-sm font-semibold text-center shadow-sm">
+            Request a Quote
+          </button>
+          <a href="https://wa.me/18594605026" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-5 rounded-full bg-ivory-200 text-forest-900 text-sm font-semibold text-center border border-ivory-300 inline-flex items-center justify-center gap-2">
+            <i data-lucide="message-circle" class="w-4 h-4 text-forest-800"></i>
+            WhatsApp Us
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. HERO SECTION (PREMIUM SPLIT LAYOUT & COLLAGE)
+       ===================================================================== -->
+  <section id="home" class="relative overflow-hidden pt-10 pb-20 lg:pt-16 lg:pb-28 bg-gradient-to-b from-ivory-100 via-ivory-50 to-ivory-50">
+    <!-- Decorative Soft Ambient Background Elements -->
+    <div class="absolute top-0 right-0 -mr-32 -mt-32 w-[540px] h-[540px] rounded-full bg-gold-500/10 blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 -ml-24 -mb-24 w-[420px] h-[420px] rounded-full bg-forest-800/5 blur-3xl pointer-events-none"></div>
+    <div class="absolute inset-0 bg-heritage-pattern opacity-[0.18] pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        
+        <!-- Left Column: Editorial Value Proposition -->
+        <div class="lg:col-span-6 space-y-7 text-left">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-ivory-200/90 border border-gold-500/30 text-forest-900 text-xs font-semibold tracking-wider uppercase">
+            <span class="w-2 h-2 rounded-full bg-gold-600"></span>
+            International Export &amp; Sourcing
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-[62px] font-bold text-forest-900 leading-[1.08] tracking-tight">
+            Discover Authentic <span class="italic font-semibold text-gold-600">African Heritage</span> &amp; Natural Products
+          </h1>
+
+          <p class="text-lg sm:text-xl text-forest-800/90 font-medium leading-relaxed">
+            Connecting unique African craftsmanship, natural marine resources and quality products with customers around the world.
+          </p>
+
+          <p class="text-base text-slateink-700 leading-relaxed max-w-xl">
+            Explore our collection of African arts, sea cucumbers and pharmaceutical products through a trusted trading partner committed to responsive service and transparent global commerce.
+          </p>
+
+          <!-- Primary Hero CTAs -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+            <a href="#products" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-forest-800 text-ivory-50 font-semibold text-sm tracking-wide hover:bg-forest-900 transition-all shadow-luxury hover:shadow-luxury-hover">
+              <span>Explore Our Products</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-gold-400"></i>
+            </a>
+            <button onclick="selectCategoryAndScroll('General Trade Inquiry')" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-ivory-50 text-forest-900 font-semibold text-sm tracking-wide border border-forest-800/25 hover:border-gold-600 hover:bg-ivory-100 transition-all cursor-pointer">
+              <span>Request a Quote</span>
+              <i data-lucide="file-text" class="w-4 h-4 text-gold-600"></i>
+            </button>
+          </div>
+
+          <!-- Trade Pillars Mini-Strip -->
+          <div class="pt-6 border-t border-ivory-300 grid grid-cols-3 gap-4 max-w-lg">
+            <div>
+              <p class="font-editorial text-2xl font-bold text-forest-900">African Arts</p>
+              <p class="text-xs text-slateink-700 mt-0.5">Handcrafted Sculptures &amp; Masks</p>
+            </div>
+            <div class="border-l border-ivory-300 pl-4">
+              <p class="font-editorial text-2xl font-bold text-forest-900">Marine Supply</p>
+              <p class="text-xs text-slateink-700 mt-0.5">Natural Sea Cucumbers</p>
+            </div>
+            <div class="border-l border-ivory-300 pl-4">
+              <p class="font-editorial text-2xl font-bold text-forest-900">Healthcare</p>
+              <p class="text-xs text-slateink-700 mt-0.5">Pharmaceutical Sourcing</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Curated Product Photography Collage -->
+        <div class="lg:col-span-6 relative">
+          <div class="relative mx-auto max-w-xl lg:max-w-none">
+            <!-- Decorative Gold Frame Accent -->
+            <div class="hidden sm:block absolute -top-4 -right-4 w-64 h-64 rounded-3xl border-2 border-gold-500/30 pointer-events-none"></div>
+            <div class="hidden sm:block absolute -bottom-4 -left-4 w-48 h-48 rounded-3xl bg-forest-800/5 pointer-events-none"></div>
+
+            <!-- Bento Collage Grid -->
+            <div class="grid grid-cols-12 gap-4 items-stretch relative z-10">
+              <!-- Main Featured African Sculpture Image -->
+              <div class="col-span-7 row-span-2 rounded-3xl overflow-hidden shadow-luxury border border-ivory-200 bg-ivory-200 relative group animate-float-slow">
+                <img 
+                  src="https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?auto=format&fit=crop&w=900&q=85" 
+                  alt="Handcrafted Traditional African Wooden Sculpture" 
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x800/1B3B2B/FDFBF7?text=African+Wooden+Sculpture';"
+                  class="w-full h-[380px] sm:h-[460px] object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-forest-950/75 via-transparent to-transparent"></div>
+                <div class="absolute bottom-4 left-4 right-4 text-ivory-50">
+                  <span class="inline-block px-2.5 py-1 rounded-full bg-gold-500/90 text-forest-950 text-[10px] font-bold uppercase tracking-wider mb-1.5">Cultural Heritage</span>
+                  <p class="font-editorial text-xl font-semibold leading-tight">Handcrafted African Sculptures &amp; Masks</p>
+                </div>
+              </div>
+
+              <!-- Top Right: Sea Cucumber / Marine Products -->
+              <div class="col-span-5 rounded-3xl overflow-hidden shadow-luxury border border-ivory-200 bg-ivory-200 relative group animate-float-delayed">
+                <img 
+                  src="https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=700&q=85" 
+                  alt="Natural Dried Sea Cucumbers and Marine Harvest" 
+                  onerror="this.onerror=null;this.src='https://placehold.co/500x400/234D3A/FDFBF7?text=Natural+Sea+Cucumbers';"
+                  class="w-full h-[182px] sm:h-[222px] object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-forest-950/80 via-forest-950/20 to-transparent"></div>
+                <div class="absolute bottom-3 left-3.5 right-3.5 text-ivory-50">
+                  <span class="text-[10px] uppercase tracking-wider text-gold-400 font-semibold block">Marine Selection</span>
+                  <p class="font-editorial text-lg font-semibold leading-snug">Natural Sea Cucumbers</p>
+                </div>
+              </div>
+
+              <!-- Bottom Right: Traditional African Mask / Artifact -->
+              <div class="col-span-5 rounded-3xl overflow-hidden shadow-luxury border border-ivory-200 bg-ivory-200 relative group">
+                <img 
+                  src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=85" 
+                  alt="Traditional African Carved Mask and Cultural Art" 
+                  onerror="this.onerror=null;this.src='https://placehold.co/500x400/8A6B2F/FDFBF7?text=Traditional+African+Masks';"
+                  class="w-full h-[182px] sm:h-[222px] object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-forest-950/80 via-forest-950/20 to-transparent"></div>
+                <div class="absolute bottom-3 left-3.5 right-3.5 text-ivory-50">
+                  <span class="text-[10px] uppercase tracking-wider text-gold-400 font-semibold block">Artisan Craft</span>
+                  <p class="font-editorial text-lg font-semibold leading-snug">Traditional Carvings &amp; Trade</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Trade Credibility Pill -->
+            <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:right-6 z-20 bg-ivory-50/95 backdrop-blur-md border border-gold-500/30 rounded-2xl px-5 py-3.5 shadow-luxury flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-full bg-forest-800 text-gold-400 flex items-center justify-center shrink-0">
+                <i data-lucide="globe-2" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-forest-900 uppercase tracking-wider">Direct International Inquiries</p>
+                <p class="text-xs text-slateink-700">Responsive global export consultation</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. ABOUT US SECTION
+       ===================================================================== -->
+  <section id="about" class="py-20 lg:py-28 bg-ivory-100/70 border-y border-ivory-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        
+        <!-- Left Image Gallery Split -->
+        <div class="lg:col-span-6 reveal">
+          <div class="grid grid-cols-2 gap-4 sm:gap-6">
+            <div class="space-y-4 sm:space-y-6">
+              <div class="rounded-3xl overflow-hidden shadow-luxury border border-ivory-200 aspect-[4/5]">
+                <img 
+                  src="https://images.unsplash.com/photo-1544967082-d9d25d867d66?auto=format&fit=crop&w=700&q=85" 
+                  alt="Detailed African Wooden Carving Craftsmanship" 
+                  onerror="this.onerror=null;this.src='https://placehold.co/500x625/1B3B2B/FDFBF7?text=African+Craftsmanship';"
+                  class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                />
+              </div>
+              <div class="rounded-2xl bg-forest-800 text-ivory-50 p-6 shadow-luxury border border-forest-700">
+                <i data-lucide="compass" class="w-7 h-7 text-gold-400 mb-3"></i>
+                <p class="font-editorial text-2xl font-semibold leading-snug">Cross-Border Trade Excellence</p>
+                <p class="text-xs text-ivory-200/85 mt-1.5 leading-relaxed">
+                  Bridging artisanal heritage, marine harvests, and healthcare supply channels.
+                </p>
+              </div>
+            </div>
+
+            <div class="space-y-4 sm:space-y-6 pt-8">
+              <div class="rounded-2xl bg-ivory-50 p-6 shadow-luxury border border-gold-500/30">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Our Focus</span>
+                <p class="font-editorial text-2xl font-bold text-forest-900 mt-1">Culture, Nature &amp; Quality</p>
+                <p class="text-xs text-slateink-700 mt-1.5 leading-relaxed">
+                  Dedicated to dependable sourcing and clear communication for international buyers.
+                </p>
+              </div>
+              <div class="rounded-3xl overflow-hidden shadow-luxury border border-ivory-200 aspect-[4/5]">
+                <img 
+                  src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=700&q=85" 
+                  alt="Natural Marine Products and Coastal Harvest" 
+                  onerror="this.onerror=null;this.src='https://placehold.co/500x625/234D3A/FDFBF7?text=Marine+Sourcing';"
+                  class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Editorial Narrative -->
+        <div class="lg:col-span-6 space-y-6 reveal">
+          <div class="inline-flex items-center gap-2 text-gold-600 text-xs font-bold uppercase tracking-[0.2em]">
+            <span class="w-8 h-[1.5px] bg-gold-600"></span>
+            About Tecdigicom LLC
+          </div>
+
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-forest-900 leading-tight">
+            A World of Culture, Nature &amp; Quality
+          </h2>
+
+          <p class="text-base sm:text-lg text-slateink-800 leading-relaxed">
+            <strong>Tecdigicom LLC</strong> is an international trading enterprise dedicated to supplying distinctive African art pieces, natural marine products, and pharmaceutical products to commercial partners and discerning buyers worldwide.
+          </p>
+
+          <p class="text-base text-slateink-700 leading-relaxed">
+            By uniting respect for traditional African artistry with reliable natural resource sourcing and structured pharmaceutical trade inquiries, we serve as a versatile, relationship-driven bridge across global markets.
+          </p>
+
+          <!-- Key Highlights Checklist -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-ivory-50 border border-ivory-200">
+              <div class="w-8 h-8 rounded-lg bg-forest-800/10 text-forest-800 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h3 class="font-sans text-sm font-bold text-forest-900">African Cultural Craftsmanship</h3>
+                <p class="text-xs text-slateink-700 mt-0.5">Authentic wooden carvings, statues, and traditional masks.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-ivory-50 border border-ivory-200">
+              <div class="w-8 h-8 rounded-lg bg-forest-800/10 text-forest-800 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="waves" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h3 class="font-sans text-sm font-bold text-forest-900">Natural Marine Sourcing</h3>
+                <p class="text-xs text-slateink-700 mt-0.5">Dried sea cucumbers and marine-sourced varieties.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-ivory-50 border border-ivory-200">
+              <div class="w-8 h-8 rounded-lg bg-forest-800/10 text-forest-800 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="layers" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h3 class="font-sans text-sm font-bold text-forest-900">Diverse Product Selection</h3>
+                <p class="text-xs text-slateink-700 mt-0.5">Multi-sector trade capabilities tailored to buyer needs.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-ivory-50 border border-ivory-200">
+              <div class="w-8 h-8 rounded-lg bg-forest-800/10 text-forest-800 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="handshake" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h3 class="font-sans text-sm font-bold text-forest-900">Customer-Focused Trading</h3>
+                <p class="text-xs text-slateink-700 mt-0.5">Direct international business opportunities and support.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4">
+            <a href="#contact" class="inline-flex items-center gap-2 text-sm font-bold text-forest-800 hover:text-gold-600 transition-colors group">
+              <span>Discuss International Trade Opportunities</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. OUR PRODUCTS (THREE PREMIUM SHOWCASE CATEGORIES)
+       ===================================================================== -->
+  <section id="products" class="py-20 lg:py-28 bg-ivory-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="max-w-3xl mx-auto text-center space-y-4 mb-16 reveal">
+        <div class="inline-flex items-center gap-2 text-gold-600 text-xs font-bold uppercase tracking-[0.2em]">
+          <span class="w-6 h-[1.5px] bg-gold-600"></span>
+          Core Trading Divisions
+          <span class="w-6 h-[1.5px] bg-gold-600"></span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-forest-900">
+          Our Curated Product Portfolio
+        </h2>
+        <p class="text-base sm:text-lg text-slateink-700 leading-relaxed">
+          Explore our three specialized international trade divisions. Select any category below to request current availability, specifications, or wholesale pricing.
+        </p>
+      </div>
+
+      <!-- Product Category Cards Stack -->
+      <div class="space-y-14">
+
+        <!-- CATEGORY 1: AFRICAN ARTS & CRAFTS -->
+        <div class="reveal rounded-3xl bg-ivory-100/80 border border-ivory-300/80 shadow-luxury overflow-hidden hover:shadow-luxury-hover transition-all duration-500">
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <!-- Visual Showcase -->
+            <div class="lg:col-span-5 relative min-h-[320px] lg:min-h-full overflow-hidden group">
+              <img 
+                src="https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?auto=format&fit=crop&w=950&q=85" 
+                alt="Traditional African Wooden Sculptures and Masks" 
+                onerror="this.onerror=null;this.src='https://placehold.co/800x700/1B3B2B/FDFBF7?text=African+Arts+%26+Crafts';"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+              <div class="absolute top-5 left-5">
+                <span class="px-3.5 py-1.5 rounded-full bg-forest-900/90 backdrop-blur-sm text-gold-400 text-xs font-bold uppercase tracking-wider border border-gold-500/30">
+                  Division 01 &bull; Cultural Heritage
+                </span>
+              </div>
+            </div>
+
+            <!-- Content & Highlights -->
+            <div class="lg:col-span-7 p-8 sm:p-10 lg:p-12 flex flex-col justify-between space-y-6">
+              <div class="space-y-4">
+                <h3 class="text-3xl sm:text-4xl font-bold text-forest-900">
+                  African Arts &amp; Crafts
+                </h3>
+                <p class="text-base text-slateink-700 leading-relaxed">
+                  Explore distinctive African artworks inspired by traditional craftsmanship, cultural heritage, and artistic expression. Ideal for galleries, collectors, interior designers, and international retail partners.
+                </p>
+
+                <!-- Showcase List -->
+                <div class="pt-2">
+                  <p class="text-xs font-bold uppercase tracking-wider text-gold-700 mb-3">Featured Collection Highlights</p>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div class="flex items-center gap-2.5 text-sm text-forest-900 font-medium">
+                      <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-600 shrink-0"></i>
+                      <span>Traditional African wooden sculptures</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 text-sm text-forest-900 font-medium">
+                      <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-600 shrink-0"></i>
+                      <span>Handcrafted African statues</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 text-sm text-forest-900 font-medium">
+                      <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-600 shrink-0"></i>
+                      <span>Cultural wooden carvings</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 text-sm text-forest-900 font-medium">
+                      <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-600 shrink-0"></i>
+                      <span>Traditional African masks</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 text-sm text-forest-900 font-medium sm:col-span-2">
+                      <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-600 shrink-0"></i>
+                      <span>Decorative cultural art pieces</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-ivory-300 flex flex-wrap items-center justify-between gap-4">
+                <button onclick="selectCategoryAndScroll('African Arts')" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-forest-800 text-ivory-50 text-sm font-semibold hover:bg-forest-900 transition-all shadow-sm cursor-pointer">
+                  <span>Inquire About African Arts</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4 text-gold-400"></i>
+                </button>
+                <a href="#gallery" class="text-sm font-semibold text-forest-800 hover:text-gold-600 transition-colors inline-flex items-center gap-1.5">
+                  <i data-lucide="images" class="w-4 h-4"></i>
+                  <span>View Art Pieces in Gallery</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CATEGORY 2: SEA CUCUMBERS & MARINE PRODUCTS -->
+        <div class="reveal rounded-3xl bg-ivory-100/80 border border-ivory-300/80 shadow-luxury overflow-hidden hover:shadow-luxury-hover transition-all duration-500">
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <!-- Visual Showcase -->
+            <div class="lg:col-span-5 lg:order-2 relative min-h-[320px] lg:min-h-full overflow-hidden group">
+              <img 
+                src="https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=950&q=85" 
+                alt="Dried Sea Cucumbers and Natural Marine Products" 
+                onerror="this.onerror=null;this.src='https://placehold.co/800x700/234D3A/FDFBF7?text=Sea+Cucumbers+%26+Marine+Products';"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+              <div class="absolute top-5 left-5">
+                <span class="px-3.5 py-1.5 rounded-full bg-forest-900/90 backdrop-blur-sm text-gold-400 text-xs font-bold uppercase tracking-wider border border-gold-500/30">
+                  Division 02 &bull; Marine Harvest
+                </span>
+              </div>
+            </div>
+
+            <!-- Content, Showcase & Responsible Educational Box -->
+            <div class="lg:col-span-7 lg:order-1 p-8 sm:p-10 lg:p-12 flex flex-col justify-between space-y-6">
+              <div class="space-y-4">
+                <h3 class="text-3xl sm:text-4xl font-bold text-forest-900">
+                  Sea Cucumbers &amp; Marine Products
+                </h3>
+                <p class="text-base text-slateink-700 leading-relaxed">
+                  Discover our sea cucumber selection, featuring natural marine products valued in international seafood and specialty culinary markets. Supplied with careful attention to handling, grading, and export readiness.
+                </p>
+
+                <!-- Showcase List -->
+                <div class="pt-1">
+                  <p class="text-xs font-bold uppercase tracking-wider text-gold-700 mb-3">Available Marine Offerings</p>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div class="flex items-center gap-2.5 text-sm text-forest-900 font-medium">
+                      <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-600 shrink-0"></i>
+                      <span>Dried sea cucumbers</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 text-sm text-forest-900 font-medium">
+                      <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-600 shrink-0"></i>
+                      <span>Natural sea cucumber varieties</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 text-sm text-forest-900 font-medium">
+                      <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-600 shrink-0"></i>
+                      <span>Marine-sourced products</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 text-sm text-forest-900 font-medium">
+                      <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-600 shrink-0"></i>
+                      <span>Custom commercial lot inquiries</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Educational Box: Discover Sea Cucumbers (Scientifically Responsible) -->
+                <div class="mt-4 p-5 rounded-2xl bg-forest-900 text-ivory-100 border border-forest-700">
+                  <div class="flex items-center gap-2.5 mb-2">
+                    <i data-lucide="book-open" class="w-4 h-4 text-gold-400"></i>
+                    <h4 class="font-editorial text-xl font-semibold text-gold-400">Discover Sea Cucumbers</h4>
+                  </div>
+                  <p class="text-xs sm:text-sm text-ivory-200/90 leading-relaxed">
+                    Prized across global culinary traditions, sea cucumbers are naturally low in fat and recognized for their rich nutritional profile—containing high-quality marine protein, essential trace minerals (such as calcium, magnesium, and zinc), structural collagen-related peptides, and naturally occurring marine bioactive compounds like saponins and chondroitin sulfate.
+                  </p>
+                  <p class="text-[11px] text-ivory-300/75 mt-2 italic">
+                    *Nutritional overview provided for general educational context only; products are traded as natural marine commodities and are not intended to diagnose, treat, cure, or prevent any disease.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-ivory-300 flex flex-wrap items-center justify-between gap-4">
+                <button onclick="selectCategoryAndScroll('Sea Cucumbers')" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-forest-800 text-ivory-50 text-sm font-semibold hover:bg-forest-900 transition-all shadow-sm cursor-pointer">
+                  <span>Inquire About Sea Cucumbers</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4 text-gold-400"></i>
+                </button>
+                <a href="#gallery" class="text-sm font-semibold text-forest-800 hover:text-gold-600 transition-colors inline-flex items-center gap-1.5">
+                  <i data-lucide="images" class="w-4 h-4"></i>
+                  <span>Inspect Marine Harvest Photos</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CATEGORY 3: PHARMACEUTICAL PRODUCTS -->
+        <div class="reveal rounded-3xl bg-ivory-100/80 border border-ivory-300/80 shadow-luxury overflow-hidden hover:shadow-luxury-hover transition-all duration-500">
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <!-- Clean Healthcare-Inspired Visual Panel (No Unverified Product/Brand Photos) -->
+            <div class="lg:col-span-5 relative min-h-[300px] lg:min-h-full bg-gradient-to-br from-forest-900 via-forest-800 to-forest-950 p-8 sm:p-10 flex flex-col justify-between text-ivory-50 overflow-hidden">
+              <!-- Subtle Architectural Geometric Grid -->
+              <div class="absolute inset-0 opacity-10" style="background-image: linear-gradient(#C5A059 1px, transparent 1px), linear-gradient(90deg, #C5A059 1px, transparent 1px); background-size: 28px 28px;"></div>
+              
+              <div class="relative z-10">
+                <span class="px-3.5 py-1.5 rounded-full bg-ivory-50/10 backdrop-blur-sm text-gold-400 text-xs font-bold uppercase tracking-wider border border-gold-500/30">
+                  Division 03 &bull; Healthcare Trade
+                </span>
+              </div>
+
+              <div class="relative z-10 my-8 flex flex-col items-center text-center">
+                <div class="w-20 h-20 rounded-2xl bg-ivory-50/10 border border-gold-400/40 flex items-center justify-center mb-4 shadow-lg">
+                  <i data-lucide="shield-plus" class="w-10 h-10 text-gold-400"></i>
+                </div>
+                <p class="font-editorial text-2xl sm:text-3xl font-semibold text-ivory-50">
+                  Structured Pharmaceutical Sourcing
+                </p>
+                <p class="text-xs text-ivory-200/80 mt-2 max-w-xs leading-relaxed">
+                  Direct business-to-business consultation for verified availability, documentation, and international trade specifications.
+                </p>
+              </div>
+
+              <div class="relative z-10 pt-4 border-t border-ivory-50/15 flex items-center justify-between text-xs text-ivory-200/80">
+                <span>B2B &amp; Institutional Inquiries</span>
+                <span class="text-gold-400 font-semibold">Direct Consultation</span>
+              </div>
+            </div>
+
+            <!-- Content & Inquiry CTA -->
+            <div class="lg:col-span-7 p-8 sm:p-10 lg:p-12 flex flex-col justify-between space-y-6">
+              <div class="space-y-4">
+                <h3 class="text-3xl sm:text-4xl font-bold text-forest-900">
+                  Pharmaceutical Products
+                </h3>
+                <p class="text-base text-slateink-700 leading-relaxed">
+                  Explore our pharmaceutical product offerings and contact our team for current product availability, technical specifications, and qualified international business inquiries.
+                </p>
+                <p class="text-sm text-slateink-700 leading-relaxed">
+                  At Tecdigicom LLC, we prioritize transparent communication and responsible commercial coordination. Because pharmaceutical requirements vary by destination market and regulatory framework, our team handles all product lists, specifications, and sourcing requests directly upon inquiry.
+                </p>
+
+                <!-- Structured Process Pills -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                  <div class="p-3.5 rounded-2xl bg-ivory-50 border border-ivory-200">
+                    <span class="text-xs font-bold text-gold-600 block">01. Inquiry</span>
+                    <span class="text-xs text-forest-900 font-semibold mt-0.5 block">Submit Product Requirements</span>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-ivory-50 border border-ivory-200">
+                    <span class="text-xs font-bold text-gold-600 block">02. Verification</span>
+                    <span class="text-xs text-forest-900 font-semibold mt-0.5 block">Review Availability &amp; Specs</span>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-ivory-50 border border-ivory-200">
+                    <span class="text-xs font-bold text-gold-600 block">03. Coordination</span>
+                    <span class="text-xs text-forest-900 font-semibold mt-0.5 block">Tailored Trade Quotation</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-ivory-300 flex flex-wrap items-center justify-between gap-4">
+                <button onclick="selectCategoryAndScroll('Pharmaceuticals')" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-forest-800 text-ivory-50 text-sm font-semibold hover:bg-forest-900 transition-all shadow-sm cursor-pointer">
+                  <span>Pharmaceutical Product Inquiry</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4 text-gold-400"></i>
+                </button>
+                <span class="text-xs text-slateink-700 italic">
+                  *Subject to applicable regional trade &amp; regulatory compliance.
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. WHY CHOOSE TECDIGICOM LLC?
+       ===================================================================== -->
+  <section id="why-us" class="py-20 lg:py-28 bg-forest-900 text-ivory-50 relative overflow-hidden">
+    <!-- Ambient Gold Glow -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-gold-500/10 blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="max-w-3xl mx-auto text-center space-y-4 mb-16 reveal">
+        <div class="inline-flex items-center gap-2 text-gold-400 text-xs font-bold uppercase tracking-[0.2em]">
+          <span class="w-6 h-[1.5px] bg-gold-400"></span>
+          The Tecdigicom Advantage
+          <span class="w-6 h-[1.5px] bg-gold-400"></span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-ivory-50">
+          Why Choose Tecdigicom LLC?
+        </h2>
+        <p class="text-base sm:text-lg text-ivory-200/85 leading-relaxed">
+          Built on integrity, cultural appreciation, and disciplined global trade practices to deliver lasting value for every client.
+        </p>
+      </div>
+
+      <!-- 6 Feature Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        
+        <!-- Card 1 -->
+        <div class="reveal p-8 rounded-3xl bg-forest-800/70 border border-ivory-50/10 hover:border-gold-400/50 transition-all duration-300 group hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-400/30 text-gold-400 flex items-center justify-center mb-6 group-hover:bg-gold-500 group-hover:text-forest-950 transition-colors">
+            <i data-lucide="layout-grid" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-ivory-50 mb-2.5">Diverse Product Portfolio</h3>
+          <p class="text-sm text-ivory-200/80 leading-relaxed">
+            Access three distinct international trade categories—cultural art, natural marine resources, and pharmaceutical offerings—through a single dedicated partner.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="reveal p-8 rounded-3xl bg-forest-800/70 border border-ivory-50/10 hover:border-gold-400/50 transition-all duration-300 group hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-400/30 text-gold-400 flex items-center justify-center mb-6 group-hover:bg-gold-500 group-hover:text-forest-950 transition-colors">
+            <i data-lucide="award" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-ivory-50 mb-2.5">Authentic African Art Selection</h3>
+          <p class="text-sm text-ivory-200/80 leading-relaxed">
+            Carefully curated wooden sculptures, traditional masks, and cultural carvings celebrating genuine artistic heritage and skilled handcraftsmanship.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="reveal p-8 rounded-3xl bg-forest-800/70 border border-ivory-50/10 hover:border-gold-400/50 transition-all duration-300 group hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-400/30 text-gold-400 flex items-center justify-center mb-6 group-hover:bg-gold-500 group-hover:text-forest-950 transition-colors">
+            <i data-lucide="anchor" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-ivory-50 mb-2.5">Natural Marine Product Offerings</h3>
+          <p class="text-sm text-ivory-200/80 leading-relaxed">
+            Sourcing of dried sea cucumbers and marine-derived varieties tailored for international seafood distributors and specialty buyers.
+          </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="reveal p-8 rounded-3xl bg-forest-800/70 border border-ivory-50/10 hover:border-gold-400/50 transition-all duration-300 group hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-400/30 text-gold-400 flex items-center justify-center mb-6 group-hover:bg-gold-500 group-hover:text-forest-950 transition-colors">
+            <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-ivory-50 mb-2.5">Customer-Focused Service</h3>
+          <p class="text-sm text-ivory-200/80 leading-relaxed">
+            Every inquiry receives personalized attention, clear product details, and flexible coordination aligned with your specific order volume.
+          </p>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="reveal p-8 rounded-3xl bg-forest-800/70 border border-ivory-50/10 hover:border-gold-400/50 transition-all duration-300 group hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-400/30 text-gold-400 flex items-center justify-center mb-6 group-hover:bg-gold-500 group-hover:text-forest-950 transition-colors">
+            <i data-lucide="message-square-check" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-ivory-50 mb-2.5">Professional Business Communication</h3>
+          <p class="text-sm text-ivory-200/80 leading-relaxed">
+            Direct, responsive dialogue via WhatsApp and formal trade correspondence so you always have timely updates from initial quote to fulfillment.
+          </p>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="reveal p-8 rounded-3xl bg-forest-800/70 border border-ivory-50/10 hover:border-gold-400/50 transition-all duration-300 group hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-400/30 text-gold-400 flex items-center justify-center mb-6 group-hover:bg-gold-500 group-hover:text-forest-950 transition-colors">
+            <i data-lucide="globe" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-ivory-50 mb-2.5">International Trading Opportunities</h3>
+          <p class="text-sm text-ivory-200/80 leading-relaxed">
+            Facilitating cross-border commercial partnerships and wholesale supply connections across North America, Africa, Asia, and beyond.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. OUR PRODUCT GALLERY (INTERACTIVE FILTER + LIGHTBOX)
+       ===================================================================== -->
+  <section id="gallery" class="py-20 lg:py-28 bg-ivory-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Header & Filter Tabs -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+        <div class="space-y-3 max-w-2xl">
+          <div class="inline-flex items-center gap-2 text-gold-600 text-xs font-bold uppercase tracking-[0.2em]">
+            <span class="w-6 h-[1.5px] bg-gold-600"></span>
+            Visual Showcase
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-forest-900">
+            Our Product Gallery
+          </h2>
+          <p class="text-base text-slateink-700">
+            Browse highlights from our African sculptures, traditional carvings, and natural sea cucumber collections. Click any photograph to inspect in full screen.
+          </p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Gallery Categories">
+          <button type="button" data-filter="all" class="gallery-filter-btn active px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-forest-800 text-ivory-50 transition-all cursor-pointer">
+            All Collections
+          </button>
+          <button type="button" data-filter="african-arts" class="gallery-filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-ivory-200 text-forest-900 hover:bg-ivory-300 transition-all cursor-pointer">
+            African Arts
+          </button>
+          <button type="button" data-filter="marine" class="gallery-filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-ivory-200 text-forest-900 hover:bg-ivory-300 transition-all cursor-pointer">
+            Sea Cucumbers &amp; Marine
+          </button>
+        </div>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Gallery Item 1 -->
+        <div class="gallery-item group relative rounded-3xl overflow-hidden bg-ivory-200 border border-ivory-300 shadow-luxury cursor-pointer aspect-[4/3]" data-category="african-arts" onclick="openLightbox(0)">
+          <img 
+            src="https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?auto=format&fit=crop&w=900&q=85" 
+            alt="Traditional Handcrafted African Wooden Sculpture" 
+            onerror="this.onerror=null;this.src='https://placehold.co/800x600/1B3B2B/FDFBF7?text=African+Wooden+Sculpture';"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-forest-950/85 via-forest-950/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+          <div class="absolute top-4 right-4 w-10 h-10 rounded-full bg-ivory-50/90 text-forest-900 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-md">
+            <i data-lucide="maximize-2" class="w-4 h-4"></i>
+          </div>
+          <div class="absolute bottom-5 left-5 right-5 text-ivory-50">
+            <span class="text-[11px] uppercase tracking-widest text-gold-400 font-bold">African Arts</span>
+            <h3 class="font-editorial text-2xl font-semibold mt-0.5">Traditional Wooden Sculpture</h3>
+            <p class="text-xs text-ivory-200/80 mt-1">Hand-carved heritage figure with natural wood grain finish</p>
+          </div>
+        </div>
+
+        <!-- Gallery Item 2 -->
+        <div class="gallery-item group relative rounded-3xl overflow-hidden bg-ivory-200 border border-ivory-300 shadow-luxury cursor-pointer aspect-[4/3]" data-category="marine" onclick="openLightbox(1)">
+          <img 
+            src="https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=900&q=85" 
+            alt="Natural Dried Sea Cucumber Selection" 
+            onerror="this.onerror=null;this.src='https://placehold.co/800x600/234D3A/FDFBF7?text=Dried+Sea+Cucumbers';"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-forest-950/85 via-forest-950/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+          <div class="absolute top-4 right-4 w-10 h-10 rounded-full bg-ivory-50/90 text-forest-900 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-md">
+            <i data-lucide="maximize-2" class="w-4 h-4"></i>
+          </div>
+          <div class="absolute bottom-5 left-5 right-5 text-ivory-50">
+            <span class="text-[11px] uppercase tracking-widest text-gold-400 font-bold">Marine Products</span>
+            <h3 class="font-editorial text-2xl font-semibold mt-0.5">Natural Sea Cucumber Selection</h3>
+            <p class="text-xs text-ivory-200/80 mt-1">Export-ready natural marine harvest varieties</p>
+          </div>
+        </div>
+
+        <!-- Gallery Item 3 -->
+        <div class="gallery-item group relative rounded-3xl overflow-hidden bg-ivory-200 border border-ivory-300 shadow-luxury cursor-pointer aspect-[4/3]" data-category="african-arts" onclick="openLightbox(2)">
+          <img 
+            src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=85" 
+            alt="Traditional African Ceremonial & Decorative Masks" 
+            onerror="this.onerror=null;this.src='https://placehold.co/800x600/8A6B2F/FDFBF7?text=Traditional+African+Mask';"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-forest-950/85 via-forest-950/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+          <div class="absolute top-4 right-4 w-10 h-10 rounded-full bg-ivory-50/90 text-forest-900 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-md">
+            <i data-lucide="maximize-2" class="w-4 h-4"></i>
+          </div>
+          <div class="absolute bottom-5 left-5 right-5 text-ivory-50">
+            <span class="text-[11px] uppercase tracking-widest text-gold-400 font-bold">African Arts</span>
+            <h3 class="font-editorial text-2xl font-semibold mt-0.5">Traditional African Mask</h3>
+            <p class="text-xs text-ivory-200/80 mt-1">Expressive cultural wall art and collector mask pieces</p>
+          </div>
+        </div>
+
+        <!-- Gallery Item 4 -->
+        <div class="gallery-item group relative rounded-3xl overflow-hidden bg-ivory-200 border border-ivory-300 shadow-luxury cursor-pointer aspect-[4/3]" data-category="african-arts" onclick="openLightbox(3)">
+          <img 
+            src="https://images.unsplash.com/photo-1544967082-d9d25d867d66?auto=format&fit=crop&w=900&q=85" 
+            alt="Intricate African Wood Carving Details" 
+            onerror="this.onerror=null;this.src='https://placehold.co/800x600/132A1F/FDFBF7?text=African+Wood+Carving';"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-forest-950/85 via-forest-950/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+          <div class="absolute top-4 right-4 w-10 h-10 rounded-full bg-ivory-50/90 text-forest-900 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-md">
+            <i data-lucide="maximize-2" class="w-4 h-4"></i>
+          </div>
+          <div class="absolute bottom-5 left-5 right-5 text-ivory-50">
+            <span class="text-[11px] uppercase tracking-widest text-gold-400 font-bold">African Arts</span>
+            <h3 class="font-editorial text-2xl font-semibold mt-0.5">Cultural Wooden Carvings</h3>
+            <p class="text-xs text-ivory-200/80 mt-1">Fine artisan relief and sculptural woodwork</p>
+          </div>
+        </div>
+
+        <!-- Gallery Item 5 -->
+        <div class="gallery-item group relative rounded-3xl overflow-hidden bg-ivory-200 border border-ivory-300 shadow-luxury cursor-pointer aspect-[4/3]" data-category="marine" onclick="openLightbox(4)">
+          <img 
+            src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=900&q=85" 
+            alt="Marine-Sourced Coastal Product Varieties" 
+            onerror="this.onerror=null;this.src='https://placehold.co/800x600/234D3A/FDFBF7?text=Marine+Product+Collection';"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-forest-950/85 via-forest-950/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+          <div class="absolute top-4 right-4 w-10 h-10 rounded-full bg-ivory-50/90 text-forest-900 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-md">
+            <i data-lucide="maximize-2" class="w-4 h-4"></i>
+          </div>
+          <div class="absolute bottom-5 left-5 right-5 text-ivory-50">
+            <span class="text-[11px] uppercase tracking-widest text-gold-400 font-bold">Marine Products</span>
+            <h3 class="font-editorial text-2xl font-semibold mt-0.5">Marine-Sourced Harvests</h3>
+            <p class="text-xs text-ivory-200/80 mt-1">Graded and prepared for international seafood trade</p>
+          </div>
+        </div>
+
+        <!-- Gallery Item 6 -->
+        <div class="gallery-item group relative rounded-3xl overflow-hidden bg-ivory-200 border border-ivory-300 shadow-luxury cursor-pointer aspect-[4/3]" data-category="african-arts" onclick="openLightbox(5)">
+          <img 
+            src="https://images.unsplash.com/photo-1590736969955-71cc94901144?auto=format&fit=crop&w=900&q=85" 
+            alt="Decorative African Cultural Art Collection" 
+            onerror="this.onerror=null;this.src='https://placehold.co/800x600/1B3B2B/FDFBF7?text=Decorative+Cultural+Pieces';"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-forest-950/85 via-forest-950/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+          <div class="absolute top-4 right-4 w-10 h-10 rounded-full bg-ivory-50/90 text-forest-900 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-md">
+            <i data-lucide="maximize-2" class="w-4 h-4"></i>
+          </div>
+          <div class="absolute bottom-5 left-5 right-5 text-ivory-50">
+            <span class="text-[11px] uppercase tracking-widest text-gold-400 font-bold">African Arts</span>
+            <h3 class="font-editorial text-2xl font-semibold mt-0.5">Decorative Cultural Pieces</h3>
+            <p class="text-xs text-ivory-200/80 mt-1">Curated artifacts for galleries and commercial collections</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. TESTIMONIALS (CLEARLY MARKED EDITABLE PLACEHOLDERS)
+       ===================================================================== -->
+  <section class="py-20 lg:py-24 bg-ivory-100 border-y border-ivory-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="max-w-3xl mx-auto text-center space-y-3 mb-14 reveal">
+        <div class="inline-flex items-center gap-2 text-gold-600 text-xs font-bold uppercase tracking-[0.2em]">
+          <span class="w-6 h-[1.5px] bg-gold-600"></span>
+          Partner Perspectives
+          <span class="w-6 h-[1.5px] bg-gold-600"></span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-forest-900">
+          Client &amp; Trade Partner Feedback
+        </h2>
+        <p class="text-sm text-slateink-700">
+          Verified client testimonials will be published below as international trade deliveries are completed.
+        </p>
+      </div>
+
+      <!-- Three Editable Placeholder Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        
+        <!-- Placeholder Card 1 -->
+        <div class="reveal p-8 rounded-3xl bg-ivory-50 border border-dashed border-gold-500/50 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-3 py-1 rounded-full bg-ivory-200 text-gold-700 text-[11px] font-bold uppercase tracking-wider">
+                Editable Client Feedback Slot
+              </span>
+              <i data-lucide="quote" class="w-6 h-6 text-gold-500/60"></i>
+            </div>
+            <p class="font-editorial text-xl italic text-slateink-700 leading-relaxed">
+              &ldquo;[Placeholder: Verified feedback from an international gallery or retail buyer regarding Tecdigicom LLC&rsquo;s African wooden sculptures, craftsmanship quality, and export coordination will appear here.]&rdquo;
+            </p>
+          </div>
+          <div class="pt-6 mt-6 border-t border-ivory-200 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-forest-800/10 text-forest-800 flex items-center justify-center font-editorial font-bold text-lg">
+              01
+            </div>
+            <div>
+              <p class="text-sm font-bold text-forest-900">[Client / Gallery Name Placeholder]</p>
+              <p class="text-xs text-slateink-700">African Arts &amp; Crafts Buyer &bull; [Region]</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Placeholder Card 2 -->
+        <div class="reveal p-8 rounded-3xl bg-ivory-50 border border-dashed border-gold-500/50 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-3 py-1 rounded-full bg-ivory-200 text-gold-700 text-[11px] font-bold uppercase tracking-wider">
+                Editable Client Feedback Slot
+              </span>
+              <i data-lucide="quote" class="w-6 h-6 text-gold-500/60"></i>
+            </div>
+            <p class="font-editorial text-xl italic text-slateink-700 leading-relaxed">
+              &ldquo;[Placeholder: Verified feedback from a seafood distributor or marine product importer regarding our dried sea cucumber selection, grading consistency, and communication will appear here.]&rdquo;
+            </p>
+          </div>
+          <div class="pt-6 mt-6 border-t border-ivory-200 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-forest-800/10 text-forest-800 flex items-center justify-center font-editorial font-bold text-lg">
+              02
+            </div>
+            <div>
+              <p class="text-sm font-bold text-forest-900">[Marine Partner Name Placeholder]</p>
+              <p class="text-xs text-slateink-700">Sea Cucumber &amp; Marine Trade &bull; [Region]</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Placeholder Card 3 -->
+        <div class="reveal p-8 rounded-3xl bg-ivory-50 border border-dashed border-gold-500/50 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-3 py-1 rounded-full bg-ivory-200 text-gold-700 text-[11px] font-bold uppercase tracking-wider">
+                Editable Client Feedback Slot
+              </span>
+              <i data-lucide="quote" class="w-6 h-6 text-gold-500/60"></i>
+            </div>
+            <p class="font-editorial text-xl italic text-slateink-700 leading-relaxed">
+              &ldquo;[Placeholder: Verified feedback from a commercial healthcare or pharmaceutical trade partner regarding Tecdigicom LLC&rsquo;s responsiveness and sourcing support will appear here.]&rdquo;
+            </p>
+          </div>
+          <div class="pt-6 mt-6 border-t border-ivory-200 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-forest-800/10 text-forest-800 flex items-center justify-center font-editorial font-bold text-lg">
+              03
+            </div>
+            <div>
+              <p class="text-sm font-bold text-forest-900">[Trade Partner Name Placeholder]</p>
+              <p class="text-xs text-slateink-700">Pharmaceutical Inquiry Partner &bull; [Region]</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       8. STRONG FULL-WIDTH CALL TO ACTION SECTION
+       ===================================================================== -->
+  <section class="py-20 lg:py-24 bg-gradient-to-br from-forest-900 via-forest-800 to-forest-950 text-ivory-50 relative overflow-hidden">
+    <div class="absolute inset-0 bg-heritage-pattern opacity-10 pointer-events-none"></div>
+    <div class="absolute -right-24 -bottom-24 w-96 h-96 rounded-full bg-gold-500/15 blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-7 reveal">
+      <span class="inline-block px-4 py-1.5 rounded-full bg-ivory-50/10 border border-gold-400/30 text-gold-400 text-xs font-bold uppercase tracking-[0.2em]">
+        Start a Trade Conversation
+      </span>
+
+      <h2 class="text-3xl sm:text-5xl lg:text-6xl font-bold text-ivory-50 leading-tight">
+        Looking for Quality Products? Let&rsquo;s Connect.
+      </h2>
+
+      <p class="text-base sm:text-xl text-ivory-200/90 max-w-2xl mx-auto leading-relaxed">
+        Whether you&rsquo;re interested in African art, sea cucumbers or pharmaceutical products, our team is ready to discuss your requirements.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-3">
+        <button onclick="selectCategoryAndScroll('Product Quote Request')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-gold-500 text-forest-950 font-bold text-sm tracking-wide hover:bg-gold-400 transition-all shadow-gold-glow cursor-pointer">
+          <span>Request a Product Quote</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+
+        <a href="https://wa.me/18594605026?text=Hello%20Tecdigicom%20LLC%2C%20I%20would%20like%20to%20inquire%20about%20your%20products." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-ivory-50/10 text-ivory-50 font-semibold text-sm tracking-wide border border-ivory-50/30 hover:bg-ivory-50/20 transition-all">
+          <i data-lucide="message-circle" class="w-4 h-4 text-gold-400"></i>
+          <span>Contact Our Team on WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       9. CONTACT SECTION & INTERACTIVE INQUIRY FORM
+       ===================================================================== -->
+  <section id="contact" class="py-20 lg:py-28 bg-ivory-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+        
+        <!-- Left Column: Direct Business Contact Details -->
+        <div class="lg:col-span-5 space-y-8 reveal">
+          <div class="space-y-4">
+            <div class="inline-flex items-center gap-2 text-gold-600 text-xs font-bold uppercase tracking-[0.2em]">
+              <span class="w-6 h-[1.5px] bg-gold-600"></span>
+              Get in Touch
+            </div>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-forest-900">
+              Connect With Our Trading Desk
+            </h2>
+            <p class="text-base text-slateink-700 leading-relaxed">
+              Reach out directly via WhatsApp, phone, or our structured inquiry form. Our team responds promptly to product availability, pricing, and international shipping questions.
+            </p>
+          </div>
+
+          <!-- Contact Information Cards -->
+          <div class="space-y-4">
+            <!-- Business Entity -->
+            <div class="p-5 rounded-2xl bg-ivory-100 border border-ivory-200 flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-forest-800 text-gold-400 flex items-center justify-center shrink-0">
+                <i data-lucide="building-2" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-gold-700">Business Name</p>
+                <p class="font-editorial text-2xl font-bold text-forest-900 mt-0.5">Tecdigicom LLC</p>
+                <p class="text-xs text-slateink-700 mt-0.5">International Trading &amp; Product Supply</p>
+              </div>
+            </div>
+
+            <!-- Phone / WhatsApp -->
+            <div class="p-5 rounded-2xl bg-ivory-100 border border-ivory-200 flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-forest-800 text-gold-400 flex items-center justify-center shrink-0">
+                <i data-lucide="phone-call" class="w-5 h-5"></i>
+              </div>
+              <div class="flex-1">
+                <p class="text-xs font-bold uppercase tracking-wider text-gold-700">Phone &amp; WhatsApp Desk</p>
+                <a href="tel:+18594605026" class="font-sans text-lg font-bold text-forest-900 hover:text-gold-600 transition-colors block mt-0.5">
+                  +1 (859) 460-5026
+                </a>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  <a href="https://wa.me/18594605026?text=Hello%20Tecdigicom%20LLC%2C%20I%20would%20like%20to%20discuss%20a%20product%20inquiry." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-forest-800 text-ivory-50 text-xs font-semibold hover:bg-forest-900 transition-colors">
+                    <i data-lucide="message-circle" class="w-3.5 h-3.5 text-gold-400"></i>
+                    <span>Chat on WhatsApp</span>
+                  </a>
+                  <button type="button" onclick="copyPhoneNumber()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-ivory-200 text-forest-900 text-xs font-semibold hover:bg-ivory-300 transition-colors cursor-pointer">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span id="copy-phone-label">Copy Number</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Email & Location (Cleanly Structured for Confirmed Details) -->
+            <div class="p-5 rounded-2xl bg-ivory-100 border border-ivory-200 space-y-3">
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-forest-800/10 text-forest-800 flex items-center justify-center shrink-0">
+                  <i data-lucide="mail" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-gold-700">Direct Correspondence</p>
+                  <p class="text-sm text-slateink-700 mt-0.5">
+                    Use the inquiry form on this page or message our WhatsApp desk for direct email follow-up and official quotations.
+                  </p>
+                </div>
+              </div>
+              <div class="pt-3 border-t border-ivory-200 flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-forest-800/10 text-forest-800 flex items-center justify-center shrink-0">
+                  <i data-lucide="map-pin" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-gold-700">Trade Operations</p>
+                  <p class="text-sm text-slateink-700 mt-0.5">
+                    United States &bull; Serving International Buyers &amp; Export Partners Worldwide
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Modern Inquiry Form -->
+        <div class="lg:col-span-7 reveal">
+          <div class="p-8 sm:p-10 rounded-3xl bg-ivory-100 border border-ivory-300 shadow-luxury">
+            <div class="mb-6">
+              <h3 class="text-2xl sm:text-3xl font-bold text-forest-900">Send a Product Inquiry</h3>
+              <p class="text-sm text-slateink-700 mt-1">
+                Complete the form below with your product interest and requirements.
+              </p>
+            </div>
+
+            <form id="inquiry-form" novalidate class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <!-- Full Name -->
+                <div>
+                  <label for="full-name" class="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-2">
+                    Full Name <span class="text-gold-600">*</span>
+                  </label>
+                  <input 
+                    type="text" 
+                    id="full-name" 
+                    name="fullName" 
+                    required 
+                    placeholder="e.g., David Mensah"
+                    class="w-full px-4 py-3.5 rounded-xl bg-ivory-50 border border-ivory-300 text-forest-900 placeholder-slateink-700/50 text-sm focus:outline-none focus:border-forest-800 focus:ring-2 focus:ring-forest-800/15 transition-all"
+                  />
+                  <p id="error-name" class="hidden text-xs text-red-700 mt-1.5 font-medium">Please enter your full name.</p>
+                </div>
+
+                <!-- Email Address -->
+                <div>
+                  <label for="email-address" class="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-2">
+                    Email Address <span class="text-gold-600">*</span>
+                  </label>
+                  <input 
+                    type="email" 
+                    id="email-address" 
+                    name="email" 
+                    required 
+                    placeholder="name@company.com"
+                    class="w-full px-4 py-3.5 rounded-xl bg-ivory-50 border border-ivory-300 text-forest-900 placeholder-slateink-700/50 text-sm focus:outline-none focus:border-forest-800 focus:ring-2 focus:ring-forest-800/15 transition-all"
+                  />
+                  <p id="error-email" class="hidden text-xs text-red-700 mt-1.5 font-medium">Please enter a valid email address.</p>
+                </div>
+              </div>
+
+              <!-- Product Category -->
+              <div>
+                <label for="product-category" class="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-2">
+                  Product Category <span class="text-gold-600">*</span>
+                </label>
+                <div class="relative">
+                  <select 
+                    id="product-category" 
+                    name="category" 
+                    class="w-full px-4 py-3.5 rounded-xl bg-ivory-50 border border-ivory-300 text-forest-900 text-sm focus:outline-none focus:border-forest-800 focus:ring-2 focus:ring-forest-800/15 transition-all appearance-none cursor-pointer"
+                  >
+                    <option value="African Arts">African Arts (Wooden Sculptures, Masks &amp; Carvings)</option>
+                    <option value="Sea Cucumbers">Sea Cucumbers &amp; Natural Marine Products</option>
+                    <option value="Pharmaceuticals">Pharmaceutical Products</option>
+                    <option value="Other">Other / Multi-Category Trade Inquiry</option>
+                  </select>
+                  <i data-lucide="chevron-down" class="w-4 h-4 text-forest-800 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                </div>
+              </div>
+
+              <!-- Message -->
+              <div>
+                <label for="inquiry-message" class="block text-xs font-bold uppercase tracking-wider text-forest-900 mb-2">
+                  Message &amp; Order Specifications <span class="text-gold-600">*</span>
+                </label>
+                <textarea 
+                  id="inquiry-message" 
+                  name="message" 
+                  rows="4" 
+                  required 
+                  placeholder="Please share details about the products you are interested in, estimated quantities, and destination country..."
+                  class="w-full px-4 py-3.5 rounded-xl bg-ivory-50 border border-ivory-300 text-forest-900 placeholder-slateink-700/50 text-sm focus:outline-none focus:border-forest-800 focus:ring-2 focus:ring-forest-800/15 transition-all resize-y"
+                ></textarea>
+                <p id="error-message" class="hidden text-xs text-red-700 mt-1.5 font-medium">Please enter a brief message describing your inquiry.</p>
+              </div>
+
+              <!-- Submit Buttons -->
+              <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <button type="submit" class="flex-1 inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-forest-800 text-ivory-50 font-semibold text-sm tracking-wide hover:bg-forest-900 transition-all shadow-luxury cursor-pointer">
+                  <span>Send Inquiry</span>
+                  <i data-lucide="send" class="w-4 h-4 text-gold-400"></i>
+                </button>
+                <button type="button" onclick="sendViaWhatsApp()" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-ivory-200 text-forest-900 font-semibold text-sm border border-ivory-300 hover:bg-ivory-300 transition-all cursor-pointer">
+                  <i data-lucide="message-circle" class="w-4 h-4 text-forest-800"></i>
+                  <span>Send via WhatsApp</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Custom Message Box Feedback (Replaces alert()) -->
+            <div id="form-success-box" class="hidden mt-6 p-5 rounded-2xl bg-forest-900 text-ivory-50 border border-gold-500/40">
+              <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-full bg-gold-500 text-forest-950 flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="check" class="w-5 h-5"></i>
+                </div>
+                <div class="space-y-1.5">
+                  <h4 class="font-editorial text-xl font-bold text-gold-400">Inquiry Prepared &amp; Recorded</h4>
+                  <p id="form-success-text" class="text-xs sm:text-sm text-ivory-200 leading-relaxed"></p>
+                  <div class="pt-2">
+                    <a id="direct-wa-followup" href="https://wa.me/18594605026" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-gold-400 hover:text-gold-300 underline">
+                      <span>Continue immediately on WhatsApp (+1 859-460-5026)</span>
+                      <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       10. PROFESSIONAL FOOTER & DISCLAIMERS
+       ===================================================================== -->
+  <footer class="bg-forest-950 text-ivory-200 border-t border-forest-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-forest-800">
+        
+        <!-- Brand Column -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-forest-800 flex items-center justify-center border border-gold-500/40">
+              <svg class="w-5 h-5 text-gold-400" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/>
+                <path d="M9 11H23M16 11V23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="font-editorial text-2xl font-bold text-ivory-50">
+              TECDIGICOM <span class="text-gold-400 text-base">LLC</span>
+            </span>
+          </div>
+          <p class="text-sm text-ivory-200/75 leading-relaxed">
+            An international trading partner connecting authentic African cultural craftsmanship, natural marine products including sea cucumbers, and pharmaceutical offerings with global commercial buyers.
+          </p>
+          <div class="pt-2">
+            <a href="https://wa.me/18594605026" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-forest-800 hover:bg-forest-700 text-gold-400 text-xs font-semibold border border-gold-500/30 transition-colors">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>WhatsApp: +1 (859) 460-5026</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Navigation -->
+        <div class="lg:col-span-2 space-y-3">
+          <h4 class="font-sans text-xs font-bold uppercase tracking-widest text-gold-400">Navigation</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#home" class="text-ivory-200/80 hover:text-ivory-50 transition-colors">Home</a></li>
+            <li><a href="#about" class="text-ivory-200/80 hover:text-ivory-50 transition-colors">About Us</a></li>
+            <li><a href="#products" class="text-ivory-200/80 hover:text-ivory-50 transition-colors">Our Products</a></li>
+            <li><a href="#why-us" class="text-ivory-200/80 hover:text-ivory-50 transition-colors">Why Choose Us</a></li>
+            <li><a href="#gallery" class="text-ivory-200/80 hover:text-ivory-50 transition-colors">Product Gallery</a></li>
+            <li><a href="#contact" class="text-ivory-200/80 hover:text-ivory-50 transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Product Categories -->
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="font-sans text-xs font-bold uppercase tracking-widest text-gold-400">Product Divisions</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li>
+              <button onclick="selectCategoryAndScroll('African Arts')" class="text-ivory-200/80 hover:text-ivory-50 transition-colors text-left cursor-pointer">
+                African Arts &amp; Wooden Sculptures
+              </button>
+            </li>
+            <li>
+              <button onclick="selectCategoryAndScroll('African Arts')" class="text-ivory-200/80 hover:text-ivory-50 transition-colors text-left cursor-pointer">
+                Traditional African Masks &amp; Carvings
+              </button>
+            </li>
+            <li>
+              <button onclick="selectCategoryAndScroll('Sea Cucumbers')" class="text-ivory-200/80 hover:text-ivory-50 transition-colors text-left cursor-pointer">
+                Dried Sea Cucumbers &amp; Marine Products
+              </button>
+            </li>
+            <li>
+              <button onclick="selectCategoryAndScroll('Pharmaceuticals')" class="text-ivory-200/80 hover:text-ivory-50 transition-colors text-left cursor-pointer">
+                Pharmaceutical Product Inquiries
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Contact Summary -->
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="font-sans text-xs font-bold uppercase tracking-widest text-gold-400">Contact Desk</h4>
+          <ul class="space-y-2.5 text-sm text-ivory-200/80">
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="building" class="w-4 h-4 text-gold-400 shrink-0"></i>
+              <span>Tecdigicom LLC</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="phone" class="w-4 h-4 text-gold-400 shrink-0"></i>
+              <a href="tel:+18594605026" class="hover:text-ivory-50 transition-colors">+1 (859) 460-5026</a>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="globe" class="w-4 h-4 text-gold-400 shrink-0 mt-1"></i>
+              <span>International Export &amp; Commercial Trade Inquiries</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Responsible Pharmaceutical & Nutritional Disclaimer -->
+      <div class="py-6 border-b border-forest-800/80 text-xs text-ivory-300/70 leading-relaxed space-y-2">
+        <p>
+          <strong class="text-ivory-200">Trade, Nutritional &amp; Pharmaceutical Disclaimer:</strong> Information presented on this website regarding sea cucumbers and marine products reflects general nutritional composition (protein, minerals, and naturally occurring marine compounds) for educational reference only and does not constitute medical advice or therapeutic claims. Pharmaceutical product inquiries are subject to verified business qualification, applicable national regulations, and export/import licensing requirements.
+        </p>
+      </div>
+
+      <!-- Copyright & Legal Modal Triggers -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory-300/75">
+        <p>&copy; <span id="current-year"></span> Tecdigicom LLC. All rights reserved.</p>
+        <div class="flex items-center space-x-6">
+          <button type="button" onclick="openLegalModal('privacy')" class="hover:text-gold-400 transition-colors cursor-pointer">Privacy Policy</button>
+          <button type="button" onclick="openLegalModal('terms')" class="hover:text-gold-400 transition-colors cursor-pointer">Terms of Trade &amp; Use</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       FLOATING WHATSAPP QUICK ACTION BUTTON
+       ===================================================================== -->
+  <a 
+    href="https://wa.me/18594605026?text=Hello%20Tecdigicom%20LLC%2C%20I%20am%20visiting%20your%20website%20and%20would%20like%20to%20inquire." 
+    target="_blank" 
+    rel="noopener noreferrer" 
+    aria-label="Chat with Tecdigicom LLC on WhatsApp"
+    class="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2.5 px-4 py-3.5 rounded-full bg-forest-800 text-ivory-50 border border-gold-500/50 shadow-luxury-hover hover:bg-forest-900 hover:scale-105 transition-all group"
+  >
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+    <i data-lucide="message-circle" class="w-5 h-5 text-gold-400"></i>
+    <span class="hidden sm:inline text-xs font-bold tracking-wide">WhatsApp Trade Desk</span>
+  </a>
+
+  <!-- =====================================================================
+       LIGHTBOX MODAL FOR GALLERY
+       ===================================================================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-forest-950/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <button type="button" onclick="closeLightbox()" aria-label="Close Gallery Lightbox" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-ivory-50/10 text-ivory-50 hover:bg-ivory-50/20 flex items-center justify-center transition-colors cursor-pointer">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+
+    <button type="button" onclick="navigateLightbox(-1)" aria-label="Previous Image" class="absolute left-3 sm:left-6 w-11 h-11 rounded-full bg-ivory-50/10 text-ivory-50 hover:bg-ivory-50/20 flex items-center justify-center transition-colors cursor-pointer">
+      <i data-lucide="chevron-left" class="w-6 h-6"></i>
+    </button>
+
+    <div class="max-w-4xl w-full flex flex-col items-center text-center space-y-4">
+      <div class="rounded-2xl overflow-hidden border border-gold-500/30 shadow-2xl max-h-[72vh] bg-forest-900">
+        <img id="lightbox-img" src="" alt="" class="max-h-[72vh] w-auto object-contain mx-auto" />
+      </div>
+      <div class="space-y-1">
+        <span id="lightbox-category" class="text-xs font-bold uppercase tracking-widest text-gold-400"></span>
+        <h3 id="lightbox-title" class="font-editorial text-2xl sm:text-3xl font-bold text-ivory-50"></h3>
+        <p id="lightbox-desc" class="text-xs sm:text-sm text-ivory-200/80 max-w-xl mx-auto"></p>
+      </div>
+    </div>
+
+    <button type="button" onclick="navigateLightbox(1)" aria-label="Next Image" class="absolute right-3 sm:right-6 w-11 h-11 rounded-full bg-ivory-50/10 text-ivory-50 hover:bg-ivory-50/20 flex items-center justify-center transition-colors cursor-pointer">
+      <i data-lucide="chevron-right" class="w-6 h-6"></i>
+    </button>
   </div>
-  <div class="hero-visual reveal">
-    <div class="hero-photo"><img src="assets/african-heritage-sculptures.jpg" alt="Collection of handcrafted African wooden figures"></div>
-    <div class="hero-inset"><img src="assets/sea-cucumber-texture.jpg" alt="Sea cucumber product close-up"><span>Natural marine selection</span></div>
-    <div class="round-stamp">A WORLD<br>OF CULTURE<br>& NATURE</div>
+
+  <!-- =====================================================================
+       LEGAL INFO MODAL (PRIVACY & TERMS)
+       ===================================================================== -->
+  <div id="legal-modal" class="fixed inset-0 z-50 hidden bg-forest-950/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-ivory-50 border border-ivory-300 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-ivory-200 pb-4">
+        <h3 id="legal-modal-title" class="font-editorial text-2xl sm:text-3xl font-bold text-forest-900"></h3>
+        <button type="button" onclick="closeLegalModal()" class="p-2 rounded-full hover:bg-ivory-200 text-forest-900 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="legal-modal-body" class="text-sm text-slateink-700 leading-relaxed space-y-3 max-h-[60vh] overflow-y-auto pr-1"></div>
+      <div class="pt-3 border-t border-ivory-200 flex justify-end">
+        <button type="button" onclick="closeLegalModal()" class="px-6 py-2.5 rounded-full bg-forest-800 text-ivory-50 text-xs font-semibold hover:bg-forest-900 cursor-pointer">
+          Close Window
+        </button>
+      </div>
+    </div>
   </div>
-</section>
-<div class="trust-strip"><span>AFRICAN ARTS & CRAFTS</span><i>✳</i><span>SEA CUCUMBER PRODUCTS</span><i>✳</i><span>PHARMACEUTICAL INQUIRIES</span></div>
-<section class="intro section" id="about">
-  <div class="section-kicker">01 / ABOUT TECDIGICOM</div>
-  <div class="intro-grid"><h2>Connecting products<br>to <em>people and markets.</em></h2><div><p class="lead">Tecdigicom LLC brings together distinctive African arts and natural marine product offerings, with a focus on clear communication and customer-led service.</p><p>From expressive handcrafted pieces to sea cucumber product selections, we invite buyers and business partners to connect with our team to discuss availability, specifications and sourcing requirements.</p><a class="under-link" href="#contact">Get to know us <span>↗</span></a></div></div>
-</section>
-<section class="collections section" id="collections">
-  <div class="section-head"><div><div class="section-kicker">02 / OUR COLLECTIONS</div><h2>Explore our <em>offerings.</em></h2></div><p>Distinctive products, carefully presented.<br>Ask us about current availability and details.</p></div>
-  <div class="collection-grid">
-    <article class="collection-card art-card"><img src="assets/african-carved-panel.jpg" alt="Detailed African carved wooden art panel"><div class="collection-overlay"><span>COLLECTION 01</span><h3>African Arts<br>& Craftsmanship</h3><a href="#gallery">View the collection ↗</a></div></article>
-    <article class="collection-card sea-card"><img src="assets/sea-cucumber-bulk.jpg" alt="Sea cucumber product selection"><div class="collection-overlay"><span>COLLECTION 02</span><h3>Sea Cucumbers<br>& Marine Products</h3><a href="#sea-cucumber">Discover more ↗</a></div></article>
-    <article class="collection-card pharma-card"><div class="pharma-art"><span class="cross">✳</span><span class="pill pill-one"></span><span class="pill pill-two"></span></div><div class="collection-overlay"><span>COLLECTION 03</span><h3>Pharmaceutical<br>Products</h3><a href="#contact">Make an inquiry ↗</a></div></article>
-  </div>
-  <p class="small-note">Pharmaceutical product details are shared upon inquiry and subject to applicable product documentation and regulatory requirements.</p>
-</section>
-<section class="sea-section section" id="sea-cucumber">
- <div class="sea-heading"><div><div class="section-kicker">03 / FROM THE OCEAN</div><h2>Discover <em>sea cucumbers.</em></h2></div><p>Sea cucumbers are marine invertebrates used in various food traditions. Product appearance and composition can differ by species, origin and processing.</p></div>
- <div class="sea-feature">
-   <div class="sea-feature-img"><img src="assets/sea-cucumber-market.jpg" alt="Sea cucumber products displayed in a market tray"></div>
-   <div class="sea-feature-copy"><span class="tag">PRODUCT SPOTLIGHT</span><h3>A distinctive marine product with a long culinary history.</h3><p>Sea cucumbers are valued as a seafood ingredient in several cuisines. Dried forms are commonly rehydrated and prepared in soups, braises and other dishes.</p><a class="btn btn-dark" href="#contact">Ask about availability <span>↗</span></a></div>
- </div>
- <div class="benefit-grid">
-  <article><span class="benefit-number">01</span><h4>Protein source</h4><p>Edible sea cucumber can provide protein. Actual levels vary with species and preparation.</p></article>
-  <article><span class="benefit-number">02</span><h4>Mineral content</h4><p>Depending on species and processing, sea cucumbers may contain minerals such as calcium, magnesium and iron.</p></article>
-  <article><span class="benefit-number">03</span><h4>Collagen-containing tissue</h4><p>Their body wall contains connective tissue, including collagen. This is a compositional feature, not a proven health treatment.</p></article>
-  <article><span class="benefit-number">04</span><h4>Bioactive compounds</h4><p>Researchers are studying compounds such as saponins and polysaccharides. Many proposed effects remain under investigation.</p></article>
- </div>
- <p class="disclaimer"><strong>Important:</strong> These are general nutritional and research notes, not medical advice. Evidence does not establish that sea cucumbers prevent, treat or cure disease. Nutritional composition depends on the product and preparation.</p>
-</section>
-<section class="gallery-section section" id="gallery">
- <div class="section-head"><div><div class="section-kicker">04 / PRODUCT GALLERY</div><h2>Stories in every <em>detail.</em></h2></div><p>Selected photographs shared with us by Tecdigicom LLC.</p></div>
- <div class="gallery-grid">
-  <figure class="gallery-item tall"><img src="assets/african-wooden-figures.jpg" alt="Group of African wooden figures"><figcaption><b>African wooden figures</b><span>Arts & crafts</span></figcaption></figure>
-  <figure class="gallery-item"><img src="assets/sea-cucumber-fresh.jpg" alt="Sea cucumber samples"><figcaption><b>Sea cucumber selection</b><span>Marine products</span></figcaption></figure>
-  <figure class="gallery-item"><img src="assets/african-art-seating.jpg" alt="African carved wooden seats"><figcaption><b>Carved wooden pieces</b><span>African arts</span></figcaption></figure>
-  <figure class="gallery-item"><img src="assets/sea-cucumber-dried.jpg" alt="Dried sea cucumber product"><figcaption><b>Dried sea cucumber</b><span>Marine products</span></figcaption></figure>
-  <figure class="gallery-item"><img src="assets/african-sculpture-collection.jpg" alt="Collection of sculptural African art"><figcaption><b>Sculptural collection</b><span>Arts & crafts</span></figcaption></figure>
-  <figure class="gallery-item"><img src="assets/sea-cucumber-variety.jpg" alt="Variety of sea cucumber products"><figcaption><b>Product varieties</b><span>Marine products</span></figcaption></figure>
-  <figure class="gallery-item"><img src="assets/african-carved-figures.jpg" alt="Traditional carved African figures"><figcaption><b>Traditional carvings</b><span>African arts</span></figcaption></figure>
-  <figure class="gallery-item"><img src="assets/sea-cucumber-texture.jpg" alt="Close-up of sea cucumber texture"><figcaption><b>Natural textures</b><span>Marine products</span></figcaption></figure>
- </div>
-</section>
-<section class="why-section section" id="why-us">
- <div class="why-copy"><div class="section-kicker">05 / WHY TECDIGICOM</div><h2>Good products begin with <em>good conversations.</em></h2><p>We aim to make every inquiry straightforward, with clear product discussions and responsive communication.</p><a class="btn btn-gold" href="#contact">Start a conversation <span>↗</span></a></div>
- <div class="why-list"><div><span>01</span><section><h3>Diverse product interests</h3><p>African arts, marine products and pharmaceutical product inquiries in one place.</p></section></div><div><span>02</span><section><h3>Product-led discussions</h3><p>Ask about product types, specifications, availability and order requirements.</p></section></div><div><span>03</span><section><h3>Direct communication</h3><p>Connect with our team to discuss your needs and next steps.</p></section></div><div><span>04</span><section><h3>Business-focused service</h3><p>We welcome inquiries from buyers, retailers and potential business partners.</p></section></div></div>
-</section>
-<section class="testimonial section">
- <div class="section-kicker">06 / CUSTOMER EXPERIENCE</div><div class="testimonial-content"><span class="quote-mark">“</span><h2>We believe trust is built through clear information, responsive service and consistent communication.</h2><p>Our team welcomes the opportunity to learn about your product requirements.</p><span class="testimonial-label">THE TECDIGICOM APPROACH</span></div>
-</section>
-<section class="cta-band"><div><span>LET'S BUILD A CONNECTION</span><h2>Have a product in mind?</h2><p>Tell us what you're looking for. We'll be happy to discuss the details.</p></div><a class="btn btn-light" href="#contact">Request a quote <span>↗</span></a></section>
-<section class="contact section" id="contact">
- <div class="contact-intro"><div class="section-kicker">07 / CONTACT</div><h2>Let's talk <em>business.</em></h2><p>Send us a message about African arts, sea cucumbers, pharmaceutical products or another inquiry.</p><div class="contact-detail"><span>CALL / WHATSAPP</span><a href="https://wa.me/18594605026" target="_blank" rel="noopener">+1 (859) 460-5026 ↗</a></div><div class="contact-detail"><span>BUSINESS</span><b>Tecdigicom LLC</b></div></div>
- <form class="inquiry-form" id="inquiryForm"><div class="form-row"><label>Your name<input name="name" required placeholder="Full name"></label><label>Email address<input name="email" type="email" required placeholder="you@example.com"></label></div><label>I'm interested in<select name="category"><option>African Arts & Crafts</option><option>Sea Cucumbers & Marine Products</option><option>Pharmaceutical Products</option><option>Other inquiry</option></select></label><label>Your message<textarea name="message" rows="4" required placeholder="Tell us what you're looking for..."></textarea></label><button class="btn btn-dark" type="submit">Send inquiry via WhatsApp <span>↗</span></button><p class="form-help">Your message will open in WhatsApp so you can review and send it.</p></form>
-</section>
-</main>
-<footer class="footer"><a class="brand brand-footer" href="#top"><span class="brand-mark">T</span><span>TECDIGICOM<small>LLC · GLOBAL PRODUCTS</small></span></a><p>African heritage, natural marine products<br>and business connections.</p><div class="footer-links"><a href="#about">About</a><a href="#collections">Collections</a><a href="#contact">Contact</a><a href="https://wa.me/18594605026" target="_blank" rel="noopener">WhatsApp ↗</a></div><div class="copyright">© <span id="year"></span> Tecdigicom LLC. All rights reserved.</div></footer>
-<script src="script.js"></script>
-</body></html>''',encoding="utf-8")
-(root/"style.css").write_text(r''' :root{--green:#173c31;--green2:#244d40;--gold:#c59a58;--cream:#f5f2e9;--paper:#fbfaf6;--ink:#1d2924;--muted:#69746d;--line:#deded4}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.65}a{color:inherit;text-decoration:none}img{display:block;width:100%;height:100%;object-fit:cover}h1,h2,h3,h4,p{margin-top:0}h1,h2,h3{font-family:"Playfair Display",serif;font-weight:500;line-height:1.12}h1{font-size:clamp(3.1rem,6vw,6.3rem);letter-spacing:-.045em;margin:22px 0}h2{font-size:clamp(2.4rem,4vw,4.25rem);letter-spacing:-.035em}h1 em,h2 em{color:var(--gold);font-weight:500}.site-header{height:86px;padding:0 7.5%;display:flex;align-items:center;justify-content:space-between;background:var(--paper);position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(23,60,49,.08)}.brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.11em;font-size:.84rem;color:var(--green)}.brand small{display:block;font-size:.54rem;letter-spacing:.2em;font-weight:500;color:#8b8d80}.brand-mark{width:38px;height:38px;border:1px solid var(--gold);display:grid;place-items:center;font-family:"Playfair Display";font-size:1.4rem}.nav{display:flex;align-items:center;gap:34px;font-size:.78rem;font-weight:600}.nav>a:not(.nav-cta):hover,.footer a:hover{color:var(--gold)}.nav-cta{background:var(--green);color:white;padding:13px 18px}.nav-cta span,.btn span{margin-left:15px}.menu-toggle{display:none;background:none;border:0;font-size:1.5rem;color:var(--green)}.hero{min-height:680px;padding:75px 9% 65px;display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;background:linear-gradient(115deg,#f5f2e9 0%,#fbfaf6 65%);overflow:hidden}.eyebrow,.section-kicker,.tag{font-size:.66rem;letter-spacing:.2em;font-weight:700;color:var(--green)}.eyebrow span{display:inline-block;width:30px;height:1px;background:var(--gold);vertical-align:middle;margin-right:10px}.hero-text{max-width:510px;color:var(--muted);font-size:1rem}.hero-actions{display:flex;align-items:center;gap:28px;margin-top:32px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 21px;font-size:.78rem;font-weight:700;letter-spacing:.02em;border:0;cursor:pointer;transition:.25s}.btn:hover{transform:translateY(-3px);box-shadow:0 12px 25px #132e241c}.btn-gold{background:var(--gold);color:#172d24}.btn-dark{background:var(--green);color:#fff}.btn-light{background:#fff;color:var(--green)}.text-link,.under-link{font-size:.78rem;font-weight:700;border-bottom:1px solid var(--gold);padding-bottom:5px}.text-link span,.under-link span{margin-left:10px}.hero-note{display:flex;align-items:center;gap:13px;margin-top:70px;font-size:.57rem;letter-spacing:.18em;color:#7a8179}.note-line{height:1px;width:36px;background:var(--gold)}.hero-visual{height:510px;position:relative;margin-right:4%}.hero-photo{position:absolute;right:5%;top:0;width:76%;height:92%;overflow:hidden}.hero-photo img{object-position:center}.hero-inset{position:absolute;left:0;bottom:0;width:43%;height:190px;border:8px solid var(--paper)}.hero-inset span{position:absolute;bottom:0;left:0;background:var(--green);color:#fff;padding:8px 12px;font-size:.63rem}.round-stamp{position:absolute;right:-2%;bottom:5%;border-radius:50%;width:112px;height:112px;background:var(--gold);display:grid;place-content:center;text-align:center;font-size:.62rem;line-height:1.5;letter-spacing:.12em;color:var(--green);transform:rotate(10deg)}.trust-strip{height:72px;background:var(--green);color:#f7f3e8;display:flex;justify-content:center;align-items:center;gap:4.5%;font-size:.62rem;letter-spacing:.19em}.trust-strip i{color:var(--gold);font-style:normal}.section{padding:110px 9%}.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:10%;margin-top:35px}.intro-grid h2{margin:0}.lead{font-family:"Playfair Display";font-size:1.45rem;line-height:1.5;color:var(--green)}.intro-grid p:not(.lead){color:var(--muted);font-size:.9rem}.under-link{display:inline-block;margin-top:12px}.collections{background:var(--cream)}.section-head,.sea-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:42px}.section-head h2,.sea-heading h2{margin:14px 0 0}.section-head>p,.sea-heading>p{font-size:.85rem;color:var(--muted);max-width:340px;margin-bottom:5px}.collection-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}.collection-card{height:440px;position:relative;overflow:hidden;background:var(--green)}.collection-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,24,18,.86),transparent 65%)}.collection-card>img{transition:transform .7s}.collection-card:hover>img{transform:scale(1.06)}.collection-overlay{position:absolute;z-index:1;bottom:28px;left:28px;color:white}.collection-overlay>span{font-size:.6rem;letter-spacing:.2em;color:#e5c28a}.collection-overlay h3{font-size:2rem;margin:12px 0}.collection-overlay a{font-size:.72rem;border-bottom:1px solid var(--gold);padding-bottom:5px}.pharma-card{background:#d9e2d8;display:flex;align-items:center;justify-content:center}.pharma-card:after{background:linear-gradient(0deg,rgba(8,24,18,.9),transparent 70%)}.pharma-art{width:70%;height:65%;position:relative;display:grid;place-items:center;background:radial-gradient(circle,#eff4eb,#aabcae);border:1px solid #fff8}.cross{font-size:7rem;color:#537866;opacity:.65}.pill{position:absolute;width:100px;height:35px;border-radius:30px;background:linear-gradient(90deg,#fff 50%,#c49a5b 50%);transform:rotate(-35deg);box-shadow:0 8px 22px #304b3b44}.pill-one{top:24%;left:15%}.pill-two{bottom:22%;right:10%;transform:rotate(25deg)}.small-note,.disclaimer,.form-help{font-size:.7rem;color:var(--muted);margin-top:18px}.sea-section{background:#fff}.sea-feature{display:grid;grid-template-columns:1.05fr .95fr;min-height:400px;background:var(--cream);margin-top:20px}.sea-feature-img{min-height:400px}.sea-feature-copy{padding:55px 12%;align-self:center}.tag{color:#9b7847}.sea-feature-copy h3{font-size:2.35rem;color:var(--green);margin:18px 0}.sea-feature-copy p{color:var(--muted);font-size:.88rem;margin-bottom:25px}.benefit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;padding:55px 0 20px}.benefit-grid article{border-top:1px solid var(--gold);padding-top:17px}.benefit-number{font-size:.65rem;letter-spacing:.15em;color:var(--gold)}.benefit-grid h4{font-family:"Playfair Display";font-size:1.25rem;font-weight:500;margin:12px 0 7px}.benefit-grid p{font-size:.78rem;color:var(--muted);margin:0}.disclaimer{padding:15px 18px;background:#f5f2e9;border-left:2px solid var(--gold);line-height:1.6}.gallery-section{background:var(--cream)}.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:14px}.gallery-item{margin:0;position:relative;overflow:hidden;background:#d8d6cc}.gallery-item.tall{grid-row:span 2}.gallery-item img{transition:transform .6s}.gallery-item:hover img{transform:scale(1.06)}.gallery-item:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(9,24,18,.8))}.gallery-item figcaption{position:absolute;z-index:1;bottom:14px;left:16px;color:#fff;display:flex;flex-direction:column}.gallery-item figcaption b{font-family:"Playfair Display";font-size:1rem;font-weight:500}.gallery-item figcaption span{font-size:.6rem;letter-spacing:.1em;color:#e6c795}.why-section{background:var(--green);color:white;display:grid;grid-template-columns:.9fr 1.1fr;gap:12%}.why-section .section-kicker{color:#d4b27b}.why-copy h2{margin:18px 0}.why-copy h2 em{color:#d6b57d}.why-copy>p{color:#c4d0c8;max-width:380px;font-size:.88rem;margin-bottom:28px}.why-list>div{display:grid;grid-template-columns:45px 1fr;gap:15px;padding:20px 0;border-bottom:1px solid #ffffff26}.why-list>div:first-child{padding-top:0}.why-list>div>span{font-size:.68rem;color:#d5b77e}.why-list h3{font-size:1.3rem;margin:0 0 5px}.why-list p{font-size:.77rem;color:#c4d0c8;margin:0}.testimonial{background:#f4f0e5;text-align:center}.testimonial-content{max-width:800px;margin:20px auto 0}.quote-mark{font-family:"Playfair Display";font-size:5rem;color:var(--gold);line-height:1}.testimonial h2{font-size:clamp(2rem,3.5vw,3.4rem);margin:5px 0 20px}.testimonial p{color:var(--muted)}.testimonial-label{font-size:.6rem;letter-spacing:.2em;color:var(--green);font-weight:700}.cta-band{background:#bd9558;padding:65px 9%;display:flex;align-items:center;justify-content:space-between;color:#1b3329}.cta-band>div>span{font-size:.62rem;letter-spacing:.2em;font-weight:700}.cta-band h2{font-size:2.8rem;margin:12px 0 5px}.cta-band p{margin:0;font-size:.85rem}.contact{display:grid;grid-template-columns:.85fr 1.15fr;gap:12%}.contact-intro h2{margin:15px 0}.contact-intro>p{color:var(--muted);max-width:350px;font-size:.88rem}.contact-detail{margin-top:28px;display:flex;flex-direction:column;gap:4px}.contact-detail span{font-size:.6rem;letter-spacing:.18em;color:var(--gold);font-weight:700}.contact-detail a,.contact-detail b{font-size:.92rem;color:var(--green)}.inquiry-form{background:var(--cream);padding:35px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}.inquiry-form label{display:block;font-size:.72rem;font-weight:700;color:var(--green);margin-bottom:17px}.inquiry-form input,.inquiry-form select,.inquiry-form textarea{display:block;width:100%;margin-top:7px;padding:13px;border:1px solid #d9d9ce;background:#fff;font:inherit;font-size:.8rem;color:var(--ink);outline-color:var(--gold)}.inquiry-form textarea{resize:vertical}.inquiry-form button{width:100%}.form-help{margin-bottom:0}.footer{background:#102d24;color:#dbe2dc;padding:48px 9% 20px;display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:25px;align-items:center}.brand-footer{color:white}.brand-footer small{color:#a9b8ae}.footer>p{font-size:.76rem;color:#b5c2b9;margin:0}.footer-links{display:flex;gap:18px;justify-content:flex-end;font-size:.7rem}.copyright{grid-column:1/-1;border-top:1px solid #ffffff24;padding-top:18px;margin-top:22px;font-size:.65rem;color:#a9b8ae}.reveal{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}.reveal.visible{opacity:1;transform:none}
-@media(max-width:900px){.site-header{padding:0 5%}.nav{gap:16px}.hero{padding:65px 6%;gap:3%}.hero-visual{height:420px}.section{padding:85px 6%}.collection-card{height:360px}.collection-overlay{left:20px}.collection-overlay h3{font-size:1.6rem}.why-section{gap:7%}.footer{padding-left:6%;padding-right:6%}}
-@media(max-width:680px){.site-header{height:72px}.menu-toggle{display:block}.nav{display:none;position:absolute;top:72px;left:0;right:0;background:var(--paper);padding:20px 7%;flex-direction:column;align-items:stretch;border-bottom:1px solid var(--line)}.nav.open{display:flex}.nav-cta{text-align:center}.hero{grid-template-columns:1fr;padding:60px 7% 45px}.hero-visual{height:380px;margin:20px 0 0}.hero-photo{right:2%;width:82%}.hero-note{margin-top:40px}.trust-strip{gap:10px;padding:0 12px;font-size:.48rem;letter-spacing:.08em;text-align:center}.trust-strip i{font-size:.7rem}.section{padding:70px 7%}.intro-grid,.sea-feature,.why-section,.contact{grid-template-columns:1fr;gap:28px}.intro-grid{margin-top:25px}.section-head,.sea-heading{display:block}.section-head>p,.sea-heading>p{margin-top:18px}.collection-grid{grid-template-columns:1fr}.collection-card{height:390px}.pharma-card{min-height:390px}.sea-feature-img{min-height:280px}.sea-feature-copy{padding:35px 8%}.benefit-grid{grid-template-columns:1fr 1fr;gap:24px 18px}.gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:190px}.gallery-item.tall{grid-row:span 2}.why-section{padding-top:70px;padding-bottom:70px}.cta-band{padding:48px 7%;display:block}.cta-band h2{font-size:2.2rem}.cta-band .btn{margin-top:24px}.form-row{grid-template-columns:1fr;gap:0}.inquiry-form{padding:24px 18px}.footer{grid-template-columns:1fr;gap:18px;padding:40px 7% 18px}.footer-links{justify-content:flex-start;flex-wrap:wrap}.copyright{margin-top:8px}.testimonial h2{font-size:2.2rem}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-''',encoding="utf-8")
-(root/"script.js").write_text(r'''const menuButton=document.querySelector('.menu-toggle');const nav=document.querySelector('.nav');
-menuButton.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));menuButton.textContent=open?'×':'☰'});
-nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');menuButton.setAttribute('aria-expanded','false');menuButton.textContent='☰'}));
-document.getElementById('year').textContent=new Date().getFullYear();
-const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-document.getElementById('inquiryForm').addEventListener('submit',event=>{event.preventDefault();const data=new FormData(event.currentTarget);const message=`Hello Tecdigicom LLC,%0A%0AName: ${encodeURIComponent(data.get('name'))}%0AEmail: ${encodeURIComponent(data.get('email'))}%0AProduct interest: ${encodeURIComponent(data.get('category'))}%0AMessage: ${encodeURIComponent(data.get('message'))}`;window.open(`https://wa.me/18594605026?text=${message}`,'_blank','noopener');});
-''',encoding="utf-8")
-(root/"README.txt").write_text("""TECDIGICOM LLC — ONE-PAGE WEBSITE
-=================================
 
-FILES
-- index.html: website structure and content
-- style.css: responsive layout, colors, typography and animations
-- script.js: mobile menu, scroll reveals, year and WhatsApp inquiry form
-- assets/: 12 original photographs selected from the supplied WhatsApp ZIP
+  <!-- =====================================================================
+       JAVASCRIPT: INTERACTIVITY, LIGHTBOX, VALIDATION & SCROLL ANIMATIONS
+       ===================================================================== -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
 
-PREVIEW
-Open index.html in a browser.
+    // Set Current Copyright Year
+    document.getElementById('current-year').textContent = new Date().getFullYear();
 
-PUBLISH ON GITHUB PAGES
-1. Create a new GitHub repository.
-2. Upload index.html, style.css, script.js and the complete assets folder.
-3. In repository Settings > Pages, select Deploy from a branch.
-4. Select the main branch and / (root), then Save.
-5. Open the published Pages URL after deployment.
+    // -----------------------------------------------------------------------
+    // 1. Mobile Navigation Toggle
+    // -----------------------------------------------------------------------
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
 
-BEFORE GOING LIVE
-- Confirm product names, species, grades, origin, availability and any export/import documentation.
-- Add the verified business email and address if desired.
-- Add only genuine testimonials and verified pharmaceutical product information.
-- The inquiry form opens WhatsApp to +1 (859) 460-5026. No backend is required.
-- Sea cucumber notes are general educational information, not medical claims.
-- Google Fonts are loaded online; local fallback fonts are provided by the browser.
-""",encoding="utf-8")
-zip_path="/mnt/data/tecdigicom-website-github.zip"
-with zipfile.ZipFile(zip_path,"w",zipfile.ZIP_DEFLATED) as z:
-    for f in root.rglob("*"):
-        if f.is_file(): z.write(f, f.relative_to(root.parent))
-print(zip_path, os.path.getsize(zip_path), "bytes", "files", sum(1 for f in root.rglob("*") if f.is_file()))
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+      menuIconOpen.classList.remove('hidden');
+      menuIconClose.classList.add('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        menuIconOpen.classList.add('hidden');
+        menuIconClose.classList.remove('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      } else {
+        closeMobileMenu();
+      }
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    // -----------------------------------------------------------------------
+    // 2. Category Pre-Selection & Smooth Scroll to Contact Form
+    // -----------------------------------------------------------------------
+    function selectCategoryAndScroll(categoryLabel) {
+      const selectEl = document.getElementById('product-category');
+      const messageEl = document.getElementById('inquiry-message');
+      const contactSection = document.getElementById('contact');
+
+      if (categoryLabel === 'African Arts') {
+        selectEl.value = 'African Arts';
+        if (!messageEl.value) {
+          messageEl.value = 'Hello Tecdigicom LLC, I would like to request availability and pricing details for your African Arts & Crafts collection.';
+        }
+      } else if (categoryLabel === 'Sea Cucumbers') {
+        selectEl.value = 'Sea Cucumbers';
+        if (!messageEl.value) {
+          messageEl.value = 'Hello Tecdigicom LLC, I would like to inquire about your dried sea cucumber varieties and marine product specifications.';
+        }
+      } else if (categoryLabel === 'Pharmaceuticals') {
+        selectEl.value = 'Pharmaceuticals';
+        if (!messageEl.value) {
+          messageEl.value = 'Hello Tecdigicom LLC, I would like to discuss pharmaceutical product availability and business inquiry requirements.';
+        }
+      } else {
+        selectEl.value = 'Other';
+      }
+
+      contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => {
+        document.getElementById('full-name').focus({ preventScroll: true });
+      }, 650);
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. Copy Business Phone Number (Using document.execCommand fallback)
+    // -----------------------------------------------------------------------
+    function copyPhoneNumber() {
+      const phoneText = '+1 (859) 460-5026';
+      const labelEl = document.getElementById('copy-phone-label');
+      const tempInput = document.createElement('input');
+      tempInput.value = phoneText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        labelEl.textContent = 'Copied!';
+        setTimeout(() => {
+          labelEl.textContent = 'Copy Number';
+        }, 2500);
+      } catch (err) {
+        labelEl.textContent = phoneText;
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. Product Gallery Filter & Lightbox Functionality
+    // -----------------------------------------------------------------------
+    const galleryItemsData = [
+      {
+        src: 'https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?auto=format&fit=crop&w=1200&q=90',
+        category: 'African Arts & Crafts',
+        title: 'Traditional Wooden Sculpture',
+        desc: 'Hand-carved heritage figure highlighting authentic African sculptural artistry and natural wood grain.'
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=1200&q=90',
+        category: 'Sea Cucumbers & Marine Products',
+        title: 'Natural Sea Cucumber Selection',
+        desc: 'Carefully handled dried sea cucumber varieties prepared for international seafood and specialty markets.'
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=90',
+        category: 'African Arts & Crafts',
+        title: 'Traditional African Mask',
+        desc: 'Expressive cultural mask piece crafted for galleries, interior designers, and international collectors.'
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1544967082-d9d25d867d66?auto=format&fit=crop&w=1200&q=90',
+        category: 'African Arts & Crafts',
+        title: 'Cultural Wooden Carvings',
+        desc: 'Detailed traditional woodworking demonstrating generational carving techniques.'
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=1200&q=90',
+        category: 'Sea Cucumbers & Marine Products',
+        title: 'Marine-Sourced Harvests',
+        desc: 'Natural marine product offerings sourced for international commercial distribution.'
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1590736969955-71cc94901144?auto=format&fit=crop&w=1200&q=90',
+        category: 'African Arts & Crafts',
+        title: 'Decorative Cultural Pieces',
+        desc: 'Distinctive decorative artifacts inspired by African cultural heritage and artistic expression.'
+      }
+    ];
+
+    let currentLightboxIndex = 0;
+
+    function openLightbox(index) {
+      currentLightboxIndex = index;
+      updateLightboxContent();
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function navigateLightbox(direction) {
+      currentLightboxIndex = (currentLightboxIndex + direction + galleryItemsData.length) % galleryItemsData.length;
+      updateLightboxContent();
+    }
+
+    function updateLightboxContent() {
+      const item = galleryItemsData[currentLightboxIndex];
+      const imgEl = document.getElementById('lightbox-img');
+      imgEl.src = item.src;
+      imgEl.alt = item.title;
+      document.getElementById('lightbox-category').textContent = item.category;
+      document.getElementById('lightbox-title').textContent = item.title;
+      document.getElementById('lightbox-desc').textContent = item.desc;
+    }
+
+    // Close lightbox on backdrop click or Escape key
+    document.getElementById('lightbox-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'lightbox-modal') closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const lightboxOpen = !document.getElementById('lightbox-modal').classList.contains('hidden');
+      if (lightboxOpen) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowRight') navigateLightbox(1);
+        if (e.key === 'ArrowLeft') navigateLightbox(-1);
+      }
+    });
+
+    // Gallery Category Filter Logic
+    const filterButtons = document.querySelectorAll('.gallery-filter-btn');
+    const galleryCards = document.querySelectorAll('.gallery-item');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-forest-800', 'text-ivory-50');
+          b.classList.add('bg-ivory-200', 'text-forest-900');
+        });
+        btn.classList.remove('bg-ivory-200', 'text-forest-900');
+        btn.classList.add('bg-forest-800', 'text-ivory-50');
+
+        galleryCards.forEach(card => {
+          const cardCat = card.getAttribute('data-category');
+          if (filter === 'all' || cardCat === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // -----------------------------------------------------------------------
+    // 5. Inquiry Form Validation & WhatsApp Integration
+    // -----------------------------------------------------------------------
+    const inquiryForm = document.getElementById('inquiry-form');
+
+    function validateInquiryForm() {
+      const nameInput = document.getElementById('full-name');
+      const emailInput = document.getElementById('email-address');
+      const messageInput = document.getElementById('inquiry-message');
+
+      const errorName = document.getElementById('error-name');
+      const errorEmail = document.getElementById('error-email');
+      const errorMessage = document.getElementById('error-message');
+
+      let isValid = true;
+
+      if (!nameInput.value.trim() || nameInput.value.trim().length < 2) {
+        errorName.classList.remove('hidden');
+        isValid = false;
+      } else {
+        errorName.classList.add('hidden');
+      }
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(emailInput.value.trim())) {
+        errorEmail.classList.remove('hidden');
+        isValid = false;
+      } else {
+        errorEmail.classList.add('hidden');
+      }
+
+      if (!messageInput.value.trim() || messageInput.value.trim().length < 8) {
+        errorMessage.classList.remove('hidden');
+        isValid = false;
+      } else {
+        errorMessage.classList.add('hidden');
+      }
+
+      return isValid;
+    }
+
+    inquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!validateInquiryForm()) return;
+
+      const name = document.getElementById('full-name').value.trim();
+      const email = document.getElementById('email-address').value.trim();
+      const category = document.getElementById('product-category').value;
+      const message = document.getElementById('inquiry-message').value.trim();
+
+      const successBox = document.getElementById('form-success-box');
+      const successText = document.getElementById('form-success-text');
+      const waFollowupLink = document.getElementById('direct-wa-followup');
+
+      successText.textContent = `Thank you, ${name}. Your inquiry regarding "${category}" (${email}) has been logged. For immediate live assistance with our international trade team, click below to open this inquiry directly in WhatsApp.`;
+
+      const waMessage = encodeURIComponent(
+        `Hello Tecdigicom LLC,\nName: ${name}\nEmail: ${email}\nCategory: ${category}\nInquiry: ${message}`
+      );
+      waFollowupLink.href = `https://wa.me/18594605026?text=${waMessage}`;
+
+      successBox.classList.remove('hidden');
+      inquiryForm.reset();
+    });
+
+    function sendViaWhatsApp() {
+      const name = document.getElementById('full-name').value.trim() || 'Prospective Partner';
+      const email = document.getElementById('email-address').value.trim() || 'Not provided';
+      const category = document.getElementById('product-category').value;
+      const message = document.getElementById('inquiry-message').value.trim() || 'I would like to request product information and pricing.';
+
+      const waText = encodeURIComponent(
+        `Hello Tecdigicom LLC,\nName: ${name}\nEmail: ${email}\nCategory: ${category}\nMessage: ${message}`
+      );
+      window.open(`https://wa.me/18594605026?text=${waText}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. Legal Information Modal (Privacy Policy & Terms)
+    // -----------------------------------------------------------------------
+    function openLegalModal(type) {
+      const modal = document.getElementById('legal-modal');
+      const titleEl = document.getElementById('legal-modal-title');
+      const bodyEl = document.getElementById('legal-modal-body');
+
+      if (type === 'privacy') {
+        titleEl.textContent = 'Privacy Policy — Tecdigicom LLC';
+        bodyEl.innerHTML = `
+          <p><strong>1. Information We Collect:</strong> When you submit a product inquiry or connect with Tecdigicom LLC via WhatsApp, we collect the contact details you voluntarily provide (such as your name, email address, company details, and product specifications).</p>
+          <p><strong>2. How We Use Information:</strong> Your information is used strictly to respond to your commercial inquiries, prepare quotations, verify trade eligibility, and coordinate international business communications.</p>
+          <p><strong>3. Confidentiality:</strong> Tecdigicom LLC does not sell, rent, or trade your business contact information to third-party marketers.</p>
+        `;
+      } else {
+        titleEl.textContent = 'Terms of Trade & Website Use';
+        bodyEl.innerHTML = `
+          <p><strong>1. General Information:</strong> All product descriptions, photographs, and educational summaries on this website are provided for commercial reference and B2B inquiry purposes.</p>
+          <p><strong>2. Product Availability & Specifications:</strong> Due to the handcrafted nature of African art pieces and seasonal harvests of natural marine products, exact dimensions, finishes, and lot availability are confirmed at the time of quotation.</p>
+          <p><strong>3. Regulatory Compliance:</strong> Pharmaceutical and marine product transactions are subject to applicable import/export laws, customs clearance, and regulatory documentation in the buyer&rsquo;s jurisdiction.</p>
+        `;
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeLegalModal() {
+      document.getElementById('legal-modal').classList.add('hidden');
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. Smooth Scroll Reveal Observer
+    // -----------------------------------------------------------------------
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+  </script>
+</body>
+</html>
